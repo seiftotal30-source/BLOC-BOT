@@ -1,0 +1,60 @@
+% General Conclusion. Sources: Chapters 2 and 3 (requirements, tests, cost), PINS.md
+% (planned pins), the authors' account (BMS, fuse, line sensor height).
+\chapter*{General Conclusion and Perspectives}
+\addcontentsline{toc}{chapter}{General Conclusion and Perspectives}
+\markboth{General Conclusion and Perspectives}{}
+
+This work started from a problem the authors met in every robotics competition they took
+part in: each time, the robot was rebuilt from scratch, and the time this took left too
+little for testing, so that robots reached the competition with parts that had never
+worked together. The question was whether a single, ready-to-use robot base, with a
+standard way of mounting its sensors, could let a team reconfigure its robot instead of
+rebuilding it.
+
+The answer proposed is BLOC-BOT, a modular mobile robot platform made of two parts. The
+robot is a differential-drive vehicle built around an ESP32-S3, with two TT gearmotors
+driven by a DRV8833 H-bridge, a slotted optical encoder on each wheel, an HC-SR04
+ultrasonic sensor and an MPU6050 inertial sensor. The handheld controller is built around
+an ESP32, with a joystick, four buttons and an OLED screen, and runs from its own
+rechargeable cell. The two communicate over ESP-NOW, with no computer, phone or access
+point in between. The mechanical standard is a 3D-printed plate with a regular pattern of
+holes, on which printed holders, the blocs, clamp sensors and modules at any position.
+
+The work reached most of its objectives. The robot is driven by hand from the controller,
+which shows the robot's speed, the distance in front of it and its tilt; the robot stops by
+itself when the link is lost; the controller runs from its own battery; and sensors are
+fixed to the plate through blocs rather than through parts made for one robot. All of it is
+built from modules bought in Algerian shops, for about 9400~DA of electronics for the robot
+and 4800 to 4950~DA for the controller. Along the way, several problems were met and
+solved: a motor driver unsuited to a two-cell pack, a faulty wire first taken for a failing
+pin, a 5~V signal reaching a 3.3~V input, and a speed measurement that jumped and then
+overestimated the speed. Each left a trace in the design, and together they are a large
+part of what this project taught its authors.
+
+The work also has clear limits. Line following, which the ARC qualification stage
+requires, does not work yet, because the line sensor sits too high above the floor. The
+robot's battery pack has no protection board and no fuse, which is why its running time was
+estimated rather than measured. The plates now on the robot came out of a failed print, and
+the speed displayed on the controller still has to be checked against a timed run.
+
+These limits point to the perspectives of the work:
+\begin{itemize}
+  \item a lower holder for the line sensor, so that line following can be tuned and
+        demonstrated;
+  \item a second ultrasonic sensor at the front left, for which the firmware is already
+        prepared, then obstacle avoidance and self-parking, possibly with an infrared
+        sensor or an ultrasonic sensor turned by a servo;
+  \item a battery protection board, a fuse and a measurement of the battery voltage, for
+        which a pin and a divider are already planned, so that the robot can warn before
+        its cells are over-discharged;
+  \item quadrature encoders and a closed-loop speed control, so that the robot keeps a
+        straight line by itself;
+  \item a clean reprint of the plates, and the publication of the plates, blocs, schematics
+        and firmware as an open-source project that other teams can build on;
+  \item a smaller and cheaper microcontroller for the controller, such as an ESP32-C3,
+        whose resources would be enough for its task.
+\end{itemize}
+
+BLOC-BOT is not yet the finished competition robot its authors would have needed at their
+first competition. It is, however, a base that already drives, measures and reports, and on
+which the next sensor can be fixed without designing a new chassis.

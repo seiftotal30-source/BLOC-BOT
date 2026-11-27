@@ -1,0 +1,77 @@
+% Abstracts in English, French and Arabic, with keywords: the last page of the thesis.
+% Built separately with LuaLaTeX because of the Arabic text:
+%   cd abstract && lualatex abstract.tex
+% Figures quoted here come from Chapter 3 (cost tables) and the General Conclusion.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=1.6cm,bottom=1.6cm,left=2.2cm,right=2.2cm]{geometry}
+\usepackage[bidi=basic]{babel}
+\babelprovide[import, main]{english}
+\babelprovide[import]{french}
+\babelprovide[import]{arabic}
+\babelfont{rm}{Latin Modern Roman}
+\babelfont[arabic]{rm}{Amiri}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\en}[1]{\foreignlanguage{english}{\mbox{#1}}}
+\newcommand{\head}[1]{\par\medskip{\large\bfseries #1}\par\smallskip}
+
+\begin{document}
+
+\head{Abstract}
+Student robotics teams often rebuild their robot from scratch for each competition, which
+leaves little time for testing. This thesis presents BLOC-BOT, a modular mobile robot
+platform designed to be reconfigured rather than rebuilt. The robot is a differential-drive
+vehicle built around an ESP32-S3 microcontroller, with a DRV8833 H-bridge driving two
+gearmotors, optical wheel encoders, an ultrasonic distance sensor and an inertial sensor. A
+handheld controller built around an ESP32, with a joystick, buttons and an OLED screen,
+drives it over the ESP-NOW protocol and displays the data the robot sends back; the robot
+stops by itself when the link is lost. Sensors are fixed to a 3D-printed plate with a
+regular pattern of holes, through printed holders called blocs. The electronics of the
+robot and of its controller cost about 9400~DA and 4900~DA. Line following and obstacle
+avoidance are the next steps.
+
+\textbf{Keywords:} mobile robot, modular platform, ESP32, ESP-NOW, embedded systems,
+3D printing.
+
+\begin{otherlanguage}{french}
+\head{Résumé}
+Les équipes étudiantes de robotique reconstruisent souvent leur robot à partir de zéro pour
+chaque compétition, ce qui laisse peu de temps pour les essais. Ce mémoire présente
+BLOC-BOT, une plateforme robotique mobile modulaire conçue pour être reconfigurée plutôt que
+reconstruite. Le robot est un véhicule à entraînement différentiel construit autour d'un
+microcontrôleur ESP32-S3, avec un pont en H DRV8833 qui commande deux motoréducteurs, des
+codeurs optiques sur les roues, un capteur de distance à ultrasons et un capteur inertiel.
+Une manette portable construite autour d'un ESP32, avec un joystick, des boutons et un écran
+OLED, le pilote par le protocole ESP-NOW et affiche les données renvoyées par le robot ; le
+robot s'arrête de lui-même lorsque la liaison est perdue. Les capteurs sont fixés sur une
+plaque imprimée en 3D, percée d'un motif régulier de trous, au moyen de supports imprimés
+appelés blocs. L'électronique du robot et celle de sa manette coûtent environ 9400~DA et
+4900~DA. Le suivi de ligne et l'évitement d'obstacles constituent les prochaines étapes.
+
+\textbf{Mots-clés :} robot mobile, plateforme modulaire, ESP32, ESP-NOW, systèmes
+embarqués, impression 3D.
+\end{otherlanguage}
+
+\begin{otherlanguage}{arabic}
+\head{ملخص}
+غالبًا ما تعيد فرق الروبوتات الطلابية بناء روبوتها من الصفر في كل مسابقة، مما لا يترك
+وقتًا كافيًا للتجارب. تقدّم هذه المذكرة \en{BLOC-BOT}، وهي منصة
+روبوتية متنقلة معيارية صُمّمت لإعادة تشكيلها بدلًا من إعادة بنائها. الروبوت مركبة ذات
+دفع تفاضلي مبنية حول المتحكم الدقيق \en{ESP32-S3}، مع جسر
+\en{H} من نوع \en{DRV8833} يقود محركين
+مزوّدين بعلبة تخفيض، ومرمّزات بصرية على العجلات، وحسّاس مسافة بالموجات فوق الصوتية،
+وحسّاس عطالي. وتقوده وحدة تحكم محمولة مبنية حول \en{ESP32}، تضم
+عصا تحكم وأزرارًا وشاشة \en{OLED}، عبر بروتوكول
+\en{ESP-NOW}، وتعرض البيانات التي يرسلها الروبوت، ويتوقف الروبوت
+من تلقاء نفسه عند انقطاع الاتصال. تُثبَّت الحسّاسات على لوحة مطبوعة بتقنية الطباعة
+ثلاثية الأبعاد ذات نمط منتظم من الثقوب، بواسطة حوامل مطبوعة تُسمّى الكتل. تبلغ تكلفة
+إلكترونيات الروبوت ووحدة التحكم حوالي 9400 دج و4900 دج على التوالي. ويبقى تتبّع الخط
+وتفادي العوائق الخطوتين التاليتين.
+
+\textbf{الكلمات المفتاحية:} روبوت متنقل، منصة معيارية،
+\en{ESP32}، \en{ESP-NOW}، الأنظمة المدمجة،
+الطباعة ثلاثية الأبعاد.
+\end{otherlanguage}
+
+\end{document}

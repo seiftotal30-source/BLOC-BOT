@@ -507,7 +507,7 @@ used (Section~\ref{sec:platform}). The cost is the mass of PETG at 4000~DA per k
     \midrule
     \textbf{Total} & \textbf{507.2} & \textbf{95~h~08} & \textbf{2029} & \textbf{2130} \\
     \bottomrule
-    \multicolumn{5}{@{}l}{\footnotesize \textsuperscript{a} Per plate, the team's estimate for the
+    \multicolumn{5}{@{}p{\textwidth}@{}}{\footnotesize \textsuperscript{a} Per plate, the team's estimate for the
       first plate (about 200~g and 1~day~21~h); all other rows from the G-code.}
   \end{tabularx}
 \end{table}
@@ -561,5 +561,29 @@ The electronics of one robot cost 9400~DA, and those of the controller about 480
 of PETG.
 
 \section{Conclusion}
-\plan{What works against the requirements of Table~\ref{tab:requirements}, what the tests
-show, and what is left for the general conclusion.}
+This chapter described how the two boards were wired and programmed, the problems met on
+the way and the tests of the finished system. Read against the specification of
+Table~\ref{tab:requirements}, the result is the following.
+
+\begin{itemize}
+  \item \textbf{Driving and feedback (FR1, FR2).} The robot is driven from the handheld
+        controller over ESP-NOW, with no computer or phone in the loop, and the controller
+        shows the wheel speeds, the distance measured at the front and the tilt of the
+        robot. Whether the displayed speed is the real one is the object of test T1.
+  \item \textbf{Safety stop (FR3).} When the controller is switched off while the robot
+        moves, the robot stops by itself, as the failsafe of the firmware intends.
+  \item \textbf{Modular mounting (FR4).} Sensors are held on the plate by printed blocs,
+        and the ultrasonic sensor sits in a VBloc at the front.
+  \item \textbf{Controller battery (FR5).} The controller runs from its own cell, charged
+        over USB-C.
+  \item \textbf{Line following (FR6).} The firmware is written, but the robot does not
+        follow a line yet, because the line sensor is held too high above the floor; a
+        lower holder is the next change.
+  \item \textbf{Obstacle detection and parking (FR7).} Not built. The firmware is already
+        prepared for a second ultrasonic sensor, which this function needs.
+\end{itemize}
+
+The robot's electronics cost 9400~DA and the controller's about 4800 to 4950~DA, with about
+2030 to 2130~DA of PETG for the printed parts, which keeps the platform within the reach of
+a student team. The general conclusion that follows sums up the work and the directions in
+which it can be continued.

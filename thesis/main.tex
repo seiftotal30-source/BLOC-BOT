@@ -35,6 +35,8 @@
 \addbibresource{references.bib}
 \usepackage[hidelinks]{hyperref}
 
+\usepackage{listings}     % firmware listings in the appendix
+
 % Running header: current chapter at the top of every body page.
 \usepackage{fancyhdr}
 \setlength{\headheight}{15pt}
@@ -102,9 +104,16 @@
 \include{chapters/ch1_generalities}
 \include{chapters/ch2_design}
 \include{chapters/ch3_realisation}
+\include{chapters/general_conclusion}
 
 % Figure library (F01...): not placed yet; figures move into the chapters as they are used.
 % \input{figures}
 
 \printbibliography[heading=bibintoc,title={References}]
+\include{chapters/appendices}
+% Abstracts (English, French, Arabic) on the last page, built with LuaLaTeX in abstract/.
+\cleardoublepage
+\phantomsection
+\addcontentsline{toc}{chapter}{Abstract / R\'esum\'e / Arabic abstract}
+\includepdf[pages=1,pagecommand={\thispagestyle{empty}}]{abstract/abstract.pdf}
 \end{document}

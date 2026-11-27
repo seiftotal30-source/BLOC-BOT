@@ -1,0 +1,89 @@
+% Appendices. Pin maps from PINS.md and the pin headers; listings are read straight from the
+% firmware sources, so they always match the code on main.
+\appendix
+\addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix~}}
+\addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{7.8em}}
+
+\chapter{Pin maps}
+\label{app:pins}
+These tables list every pin of the two boards, including the ones planned but not used by
+the firmware yet. They are kept in the repository as \texttt{PINS.md}, next to the code.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Complete pin map of the robot]{Complete pin map of the robot (ESP32-S3-DevKitC-1,
+           N16R8).}
+  \label{tab:app-robot-pins}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    GPIO & Use & Status & Note \\
+    \midrule
+    13, 16 & DRV8833 AIN1, AIN2 (left motor) & in use & GPIO~13 replaced GPIO~15 \\
+    18, 17 & DRV8833 BIN1, BIN2 (right motor) & in use & swapped so the motor turns the right way \\
+    40, 41 & LM393 encoders, left and right & in use & sensors on 3.3~V \\
+    48 & onboard RGB LED & in use & green while the controller is connected \\
+    8, 9 & I\textsuperscript{2}C SDA, SCL & in use & MPU6050 at 0x68 \\
+    11, 12 & HC-SR04 TRIG, ECHO & in use & ECHO through a 1~k\(\Omega\)/2~k\(\Omega\) divider \\
+    39, 10 & second HC-SR04 TRIG, ECHO & prepared & not fitted \\
+    2, 4, 5, 6, 7 & five-channel line sensor & prepared & analog, ADC1; sensor bar on 3.3~V \\
+    1 & battery voltage & planned & ADC1, through a 100~k\(\Omega\)/33~k\(\Omega\) divider \\
+    21 & WS2812 LED data & planned & \\
+    47 & passive buzzer & planned & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \caption[Complete pin map of the controller]{Complete pin map of the controller (ESP32
+           DevKit V1, 30 pins).}
+  \label{tab:app-con-pins}
+  \begin{tabularx}{\textwidth}{@{}l l l X@{}}
+    \toprule
+    GPIO & Use & Status & Note \\
+    \midrule
+    25, 26 & OLED SDA, SCL & in use & 1.3'' SH1106, I\textsuperscript{2}C \\
+    34, 35 & joystick X, Y & in use & ADC1, input-only pins \\
+    12 & button UP & in use & strapping pin, no external pull-up \\
+    13, 14, 27 & buttons DOWN, FORWARD, BACK & in use & to ground, internal pull-ups \\
+    5, 18 & HC-SR04 TRIG, ECHO (bench tests) & in use & fallback when no data comes from the robot \\
+    36 & battery voltage & suggested & input-only, ADC1 \\
+    32 & joystick push switch & suggested & \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\chapter{Firmware listings}
+\label{app:listings}
+This appendix gives the parts of the firmware discussed in Chapter~\ref{ch:realisation}.
+The complete source of both boards is kept in the project's Git repository.
+
+\lstset{basicstyle=\ttfamily\scriptsize, columns=fullflexible, keepspaces=true,
+        breaklines=true, numbers=left, numberstyle=\tiny\color{gray},
+        commentstyle=\color{green!40!black}, keywordstyle=\color{blue!60!black},
+        frame=single, rulecolor=\color{gray!50}, language=C++, showstringspaces=false}
+
+\section{Packet formats (shared by both boards)}
+\lstinputlisting{../include/packets.h}
+
+\section{Robot}
+\subsection{Main loop}
+\lstinputlisting{../src/main.cpp}
+\subsection{Drive commands and mixing}
+\lstinputlisting{../src/drive.cpp}
+\subsection{Motors, soft start and failsafe}
+\lstinputlisting{../src/motor.cpp}
+\subsection{Wheel speed from the encoders}
+\lstinputlisting{../src/encoders.cpp}
+\subsection{Ultrasonic sensor}
+\lstinputlisting{../src/ultrasonic.cpp}
+
+\section{Controller}
+\subsection{Main loop}
+\lstinputlisting{../Bloc-Con/src/main.cpp}
+\subsection{Joystick}
+\lstinputlisting{../Bloc-Con/src/joystick.cpp}
+\subsection{Radio}
+\lstinputlisting{../Bloc-Con/src/radio.cpp}
+\subsection{Drive screen}
+\lstinputlisting{../Bloc-Con/src/screen_drive.cpp}

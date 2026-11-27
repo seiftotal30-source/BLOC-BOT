@@ -7,8 +7,9 @@
 \section{Introduction}
 This chapter gives the background on which the rest of the thesis builds. It first
 describes mobile robots and the way they move, then looks at robots designed for teaching
-and at the idea of a modular robot, and places BLOC-BOT among them. The last two sections
-introduce the electronic building blocks of the project: microcontrollers, and the wireless
+and at the idea of a modular robot, and places BLOC-BOT among them. The following sections
+introduce the electronic building blocks of the project: the sensors a mobile robot
+relies on, the motors and the drivers that move it, microcontrollers, and the wireless
 links that let two of them communicate.
 
 \section{Mobile robots}
@@ -109,6 +110,121 @@ sense, BLOC-BOT sits between the hobby kit, which it resembles in cost and in pa
 educational robot, from which it takes the idea of a documented, open platform that others
 can build on.
 
+\section{Sensors for mobile robots}
+\label{sec:sensors-gen}
+A robot can only act on what its sensors tell it. Siegwart and Nourbakhsh classify the
+sensors of a mobile robot along two axes \cite{siegwart2004}. \emph{Proprioceptive}
+sensors measure values internal to the robot, such as motor speed, wheel load or battery
+voltage, while \emph{exteroceptive} sensors acquire information from the robot's
+environment, such as distances, light intensity or sound amplitude. \emph{Passive}
+sensors only receive energy that is already present in the environment, while
+\emph{active} sensors emit energy and measure how the environment responds to it. Active
+sensing often performs better, but it brings a risk of its own: the signal of one sensor
+can be disturbed by those of other robots, or of similar sensors on the same robot
+\cite{siegwart2004}. Table~\ref{tab:sensor-classes} places the sensors met in this work
+in this classification.
+
+\begin{table}[htbp]
+  \centering
+  \caption[Sensors of this work in the usual classification]{Sensors met in this work, in
+           the classification of \cite{siegwart2004}. PC: proprioceptive, EC:
+           exteroceptive; A: active, P: passive.}
+  \label{tab:sensor-classes}
+  \begin{tabularx}{\textwidth}{@{}l X c c@{}}
+    \toprule
+    Family & Sensor in BLOC-BOT & PC/EC & A/P \\
+    \midrule
+    Wheel and motor sensors & LM393 slotted optical encoder on each wheel & PC & A \\
+    Heading sensors & MPU6050 gyroscope & PC & P \\
+    Active ranging, time of flight & HC-SR04 ultrasonic sensor & EC & A \\
+    Active ranging, reflectivity & five-channel infrared line sensor (in progress) & EC & A \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Wheel encoders}
+An optical incremental encoder is, in Siegwart and Nourbakhsh's words, ``basically a
+mechanical light chopper'': a light source and a detector face each other through a disc
+that turns with the shaft, and the detector output is turned into a square wave whose
+pulses are counted \cite{siegwart2004}. Its resolution is given in cycles per revolution
+(CPR); encoders used in mobile robotics typically have about 2000~CPR
+\cite{siegwart2004}. Most robots use a \emph{quadrature} encoder, which adds a second
+detector shifted by a quarter of a cycle: the order in which the two square waves rise
+gives the direction of rotation, and the four states of the pair multiply the resolution
+by four \cite{siegwart2004}. The encoders of BLOC-BOT are the simplest form of this
+family: a single detector reads a disc of 20 slots, which gives the speed of the wheel
+but not its direction (Section~\ref{sec:encoders}).
+
+\subsection{Distance sensors}
+Two physical principles dominate the distance sensors available to small robots.
+\emph{Time-of-flight} sensors emit a wave and measure the time it takes to come back from
+the obstacle; with the propagation speed \(c\) and the measured time \(t\), the distance
+is \(d = c\,t/2\) \cite{siegwart2004}. With sound, \(c\) is about 343~m/s in air at
+20\textdegree C, and a typical distance of 3~m gives a time of flight of about 10~ms
+\cite{siegwart2004}. Ultrasonic sensors are cheap and reach several metres, but they have
+well-known weaknesses. Their sound spreads in a cone with an opening of about 20 to
+40\textdegree, so they say that an object is somewhere at a given distance inside the
+cone rather than exactly where. An obstacle seen at a shallow angle can reflect the sound
+away from the sensor, so that it is missed or reported much farther than it is. Soft
+materials such as foam or cloth can absorb the sound. Finally, since one measurement must
+wait for its echo, several ultrasonic sensors on the same robot are usually fired one after
+the other to avoid interfering, which lowers the update rate of each
+\cite{siegwart2004}. The HC-SR04 of BLOC-BOT is of this kind (Section~\ref{sec:hcsr04}).
+
+\emph{Optical triangulation} sensors send a narrow infrared beam towards the target and
+measure where the reflected light falls on a position-sensitive detector; the distance
+follows from the geometry of the sensor \cite{siegwart2004}. Their resolution is best for
+close objects and their range is short; the low-cost Sharp infrared rangefinders described
+by Siegwart and Nourbakhsh work between about 8 and 80~cm, but they react faster than
+ultrasonic sensors and do not suffer from the cross-sensitivities of sound
+\cite{siegwart2004}.
+
+\subsection{Line sensors}
+Line-following tasks, such as the qualification stage of the ARC, rely on
+\emph{reflectivity} sensors, a family of active exteroceptive sensors
+\cite{siegwart2004}. An infrared emitter lights the floor and a detector next to it
+measures how much light comes back: a dark line reflects less than the light floor around
+it. A bar of several such pairs placed across the line tells the robot whether the line
+is under its centre or to one side, which is what a line-following controller needs. Such
+sensors only work close to the surface they look at, which, as Chapter~\ref{ch:realisation}
+shows, matters for the way they are mounted.
+
+\subsection{Inertial sensors}
+Heading sensors tell a robot how it is oriented \cite{siegwart2004}. On small robots they
+are now micro-electro-mechanical systems (MEMS) that combine a gyroscope and an
+accelerometer on one chip, such as the MPU6050 used in BLOC-BOT. Its gyroscopes are
+vibrating structures: when the chip turns about one of its axes, the Coriolis effect
+produces a vibration that a capacitive pick-off detects, giving the angular rate. Its
+accelerometer uses a separate proof mass for each axis, whose displacement under
+acceleration is measured capacitively; at rest on a flat surface it reads 0~g on the X
+and Y axes and \(+1\)~g on the Z axis \cite{mpu6000_ps}. Integrating the angular rate
+gives an angle that drifts over time, while the accelerometer gives the tilt with
+respect to gravity but is disturbed by every movement; combining the two, as described in
+Section~\ref{sec:mpu6050}, keeps the advantages of each.
+
+\section{Motors and motor drivers}
+\label{sec:drivers-gen}
+Small wheeled robots are usually driven by brushed DC gearmotors: a small DC motor
+followed by a gearbox that lowers the speed and raises the torque. Their speed rises with
+the applied voltage and their direction follows its polarity, which makes them simple to
+control. A microcontroller cannot drive them directly, however. A GPIO pin of the
+ESP32-S3 can source about 40~mA \cite{esp32s3_datasheet}, while the TT gearmotor of
+BLOC-BOT already draws about 160~mA with no load (Section~\ref{sec:ttmotor}), and the pin
+cannot reverse the polarity of the motor either.
+
+The usual interface is an \emph{H-bridge}: four switches arranged around the motor so
+that, by closing them in pairs, the motor can be connected to the supply in either
+direction, short-circuited to brake, or left free \cite{drv8833_datasheet}. The microcontroller only drives the
+logic inputs of the bridge, and the speed is set by switching the bridge on and off
+quickly with a pulse-width modulated (PWM) signal. Integrated H-bridge drivers put the
+switches, as power MOSFETs, together with their control logic and protections in one
+package. The DRV8833 used on BLOC-BOT contains two such bridges, each of which can drive a
+motor, and protects itself against overcurrent, short circuits, undervoltage and
+overheating \cite{drv8833_datasheet}; the DRV8871, tried earlier in the project, contains a
+single bridge with similar protections and a higher voltage range
+\cite{drv8871_datasheet}. The working of the H-bridge and the choice of driver are
+detailed in Section~\ref{sec:drv8833}.
+
 \section{Embedded systems and microcontrollers}
 \label{sec:mcu}
 An embedded system is a computer built into a device to perform a specific function, often
@@ -188,6 +304,9 @@ A small differential-drive robot is one of the simplest and most widely used for
 wheeled mobile robot \cite{siegwart2004}; its weakness, keeping a straight line, is what wheel
 encoders help with. Between finished educational robots, whose mechanics are fixed, and
 hobby kits, which offer little beyond a frame and motors, there is room for a platform that
-is as cheap as a kit but provides a standard way of mounting and wiring modules. The ESP32
+is as cheap as a kit but provides a standard way of mounting and wiring modules. The
+sensors such a platform needs, encoders, distance, line and inertial sensors, are all
+available as low-cost modules, each with limits that its mounting and its firmware must
+take into account, and integrated H-bridge drivers make the motors easy to control. The ESP32
 family, with its integrated radio and ESP-NOW, provides the electronic base for such a
 platform. Chapter~\ref{ch:design} specifies and designs it.
