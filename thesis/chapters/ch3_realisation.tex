@@ -19,9 +19,8 @@ that are joined, a common convention that keeps a schematic readable when many w
 would cross. Only the microcontroller pins in use are shown. The robot's schematic is
 given in Figure~\ref{fig:sch-robot} and the controller's in Figure~\ref{fig:sch-con}; their
 pin assignments are those of Tables~\ref{tab:robot-pins} and~\ref{tab:con-pins}. KiCad's
-electrical rules check reports no unconnected pin or dangling net on either sheet.
-\todo{update both schematics: second HC-SR04 on GPIO 39/10 (robot), SH1106 OLED on GPIO
-25/26 (controller); re-lay them out upright}
+electrical rules check reports no unconnected pin or dangling net on either sheet. The
+second HC-SR04 prepared in the robot's firmware is not fitted, so it is not drawn.
 
 Three points of the robot's wiring deserve a comment. The DRV8833's \texttt{STBY} pin is
 tied to 3.3~V, so the driver is always enabled and no GPIO is spent on it, and its three

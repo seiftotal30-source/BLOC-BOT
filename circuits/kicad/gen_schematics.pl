@@ -90,7 +90,7 @@ sub build {
     }
     my $out = "(kicad_sch (version 20231120) (generator \"eeschema\") (generator_version \"8.0\")\n";
     $out .= "  (uuid \"$root\")\n  (paper \"$paper\")\n";
-    $out .= "  (title_block (title \"$title\") (date \"2026-10-25\") (rev \"1\") (company \"BLOC-BOT\") (comment 1 \"Modules drawn as boxes with their header pins; nets joined by name\"))\n";
+    $out .= "  (title_block (title \"$title\") (date \"2026-11-27\") (rev \"2\") (company \"BLOC-BOT\") (comment 1 \"Modules drawn as boxes with their header pins; nets joined by name\"))\n";
     $out .= "  (lib_symbols\n$lib  )\n$body$text";
     $out .= "  (sheet_instances (path \"/\" (page \"1\")))\n)\n";
 
@@ -107,66 +107,69 @@ sub build {
 # helper to write parts compactly
 sub part { my %h = @_; $h{prefix} //= substr($h{ref}, 0, 1) =~ /[A-Z]/ ? ($h{ref} =~ /^([A-Z]+)/)[0] : 'U'; return \%h }
 
+# Layout: two columns, so that the cropped sheet is taller than wide and fits an upright
+# page of the thesis at close to full size (rev 2, 2026-11-27).
+
 # ---------------------------------------------------------------- robot
 build('robot', 'BLOC-BOT robot (Bloc)', 'A4',
     [],  # explanations are in the thesis caption
-    part(sym => 'Battery_2S', ref => 'BT1', value => '2S 18650 pack 7.4 V', x => 45, y => 50, w => 20.32,
+    part(sym => 'Battery_2S', ref => 'BT1', value => '2S 18650 pack 7.4 V', x => 50, y => 30, w => 20.32,
          left => [], right => [['+', 'VBAT'], ['-', 'GND']]),
-    part(sym => 'Mini360', ref => 'U7', value => 'Mini360 buck, set to 5 V', x => 45, y => 75, w => 20.32,
+    part(sym => 'Mini360', ref => 'U7', value => 'Mini360 buck, set to 5 V', x => 50, y => 50, w => 20.32,
          left => [['IN+', 'VBAT'], ['IN-', 'GND']], right => [['OUT+', '+5V'], ['OUT-', 'GND']]),
-    part(sym => 'ESP32-S3_board', ref => 'U1', value => 'ESP32-S3 board (N16R8)', x => 110, y => 65, w => 25.4,
+    part(sym => 'ESP32-S3_board', ref => 'U1', value => 'ESP32-S3 board (N16R8)', x => 50, y => 86, w => 25.4,
          left => [['5V', '+5V'], ['3V3', '+3V3'], ['GND', 'GND']],
          right => [['GPIO13', 'AIN1'], ['GPIO16', 'AIN2'], ['GPIO17', 'BIN1'], ['GPIO18', 'BIN2'],
                    ['GPIO40', 'ENC_L'], ['GPIO41', 'ENC_R'], ['GPIO11', 'TRIG'], ['GPIO12', 'ECHO_3V3'],
                    ['GPIO8', 'SDA'], ['GPIO9', 'SCL']]),
-    part(sym => 'DRV8833_module', ref => 'U2', value => 'DRV8833 module', x => 180, y => 55, w => 20.32,
+    part(sym => 'MPU6050_module', ref => 'U6', value => 'MPU6050 module', x => 50, y => 119, w => 15.24,
+         left => [['VCC', '+3V3'], ['GND', 'GND'], ['SCL', 'SCL'], ['SDA', 'SDA']], right => []),
+    part(sym => 'HC-SR04', ref => 'U5', value => 'HC-SR04', x => 50, y => 144, w => 15.24,
+         left => [['VCC', '+5V'], ['TRIG', 'TRIG'], ['ECHO', 'ECHO_5V'], ['GND', 'GND']], right => []),
+    part(sym => 'R', ref => 'R1', value => '1k', x => 50, y => 164, w => 10.16,
+         left => [['1', 'ECHO_5V']], right => [['2', 'ECHO_3V3']]),
+    part(sym => 'R', ref => 'R2', value => '2k', x => 50, y => 177, w => 10.16,
+         left => [['1', 'ECHO_3V3']], right => [['2', 'GND']]),
+    part(sym => 'DRV8833_module', ref => 'U2', value => 'DRV8833 module', x => 135, y => 40, w => 20.32,
          left => [['NC', 'NC'], ['AIN2', 'AIN2'], ['AIN1', 'AIN1'], ['STBY', '+3V3'], ['BIN1', 'BIN1'],
                   ['BIN2', 'BIN2'], ['NC', 'NC'], ['GND', 'GND']],
          right => [['VM', 'VBAT'], ['NC', 'NC'], ['GND', 'GND'], ['AO1', 'ML_A'], ['AO2', 'ML_B'],
                    ['BO2', 'MR_B'], ['BO1', 'MR_A'], ['GND', 'GND']]),
-    part(sym => 'TT_motor', ref => 'M1', value => 'TT motor, left', x => 240, y => 45, w => 15.24,
+    part(sym => 'TT_motor', ref => 'M1', value => 'TT motor, left', x => 135, y => 67, w => 15.24,
          left => [['A', 'ML_A'], ['B', 'ML_B']], right => []),
-    part(sym => 'TT_motor', ref => 'M2', value => 'TT motor, right', x => 240, y => 65, w => 15.24,
+    part(sym => 'TT_motor', ref => 'M2', value => 'TT motor, right', x => 135, y => 85, w => 15.24,
          left => [['A', 'MR_A'], ['B', 'MR_B']], right => []),
-    part(sym => 'LM393_speed_sensor', ref => 'U3', value => 'LM393 slot sensor, left', x => 180, y => 100, w => 15.24,
+    part(sym => 'LM393_speed_sensor', ref => 'U3', value => 'LM393 slot sensor, left', x => 135, y => 106, w => 15.24,
          left => [['VCC', '+3V3'], ['GND', 'GND'], ['DO', 'ENC_L'], ['AO', 'NC']], right => []),
-    part(sym => 'LM393_speed_sensor', ref => 'U4', value => 'LM393 slot sensor, right', x => 240, y => 100, w => 15.24,
+    part(sym => 'LM393_speed_sensor', ref => 'U4', value => 'LM393 slot sensor, right', x => 135, y => 129, w => 15.24,
          left => [['VCC', '+3V3'], ['GND', 'GND'], ['DO', 'ENC_R'], ['AO', 'NC']], right => []),
-    part(sym => 'HC-SR04', ref => 'U5', value => 'HC-SR04', x => 180, y => 135, w => 15.24,
-         left => [['VCC', '+5V'], ['TRIG', 'TRIG'], ['ECHO', 'ECHO_5V'], ['GND', 'GND']], right => []),
-    part(sym => 'R', ref => 'R1', value => '1k', x => 240, y => 130, w => 10.16,
-         left => [['1', 'ECHO_5V']], right => [['2', 'ECHO_3V3']]),
-    part(sym => 'R', ref => 'R2', value => '2k', x => 240, y => 142, w => 10.16,
-         left => [['1', 'ECHO_3V3']], right => [['2', 'GND']]),
-    part(sym => 'MPU6050_module', ref => 'U6', value => 'MPU6050 module', x => 110, y => 120, w => 15.24,
-         left => [['VCC', '+3V3'], ['GND', 'GND'], ['SCL', 'SCL'], ['SDA', 'SDA']], right => []),
 );
 
 # ---------------------------------------------------------------- controller
 build('controller', 'BLOC-BOT controller (Con)', 'A4',
     [],  # explanations are in the thesis caption
-    part(sym => 'Cell_18650', ref => 'BT1', value => '18650 cell 2000 mAh', x => 30, y => 40, w => 15.24,
+    part(sym => 'Cell_18650', ref => 'BT1', value => '18650 cell 2000 mAh', x => 50, y => 30, w => 15.24,
          left => [], right => [['+', 'CELL+'], ['-', 'CELL-']]),
-    part(sym => 'TP4056_module', ref => 'U4', value => 'TP4056 module (USB-C, protection)', x => 85, y => 40, w => 20.32,
+    part(sym => 'TP4056_module', ref => 'U4', value => 'TP4056 module (USB-C, protection)', x => 50, y => 50, w => 20.32,
          left => [['B+', 'CELL+'], ['B-', 'CELL-']], right => [['OUT+', 'VSW_IN'], ['OUT-', 'GND']]),
-    part(sym => 'Switch', ref => 'SW5', value => 'power switch', x => 140, y => 38, w => 10.16,
+    part(sym => 'Switch', ref => 'SW5', value => 'power switch', x => 50, y => 69, w => 10.16,
          left => [['1', 'VSW_IN']], right => [['2', 'VBOOST_IN']]),
-    part(sym => 'MT3608', ref => 'U5', value => 'MT3608 boost, set to 5 V', x => 195, y => 40, w => 20.32,
+    part(sym => 'MT3608', ref => 'U5', value => 'MT3608 boost, set to 5 V', x => 50, y => 88, w => 20.32,
          left => [['VIN+', 'VBOOST_IN'], ['VIN-', 'GND']], right => [['VOUT+', '+5V'], ['VOUT-', 'GND']]),
-    part(sym => 'ESP32_DevKit', ref => 'U1', value => 'ESP32 DevKit (30 pins)', x => 110, y => 90, w => 25.4,
+    part(sym => 'ESP32_DevKit', ref => 'U1', value => 'ESP32 DevKit (30 pins)', x => 50, y => 120, w => 25.4,
          left => [['VIN', '+5V'], ['3V3', '+3V3'], ['GND', 'GND']],
          right => [['GPIO34', 'JOY_X'], ['GPIO35', 'JOY_Y'], ['GPIO12', 'BTN_UP'], ['GPIO13', 'BTN_DOWN'],
-                   ['GPIO14', 'BTN_FWD'], ['GPIO27', 'BTN_BACK'], ['GPIO21', 'SDA'], ['GPIO22', 'SCL']]),
-    part(sym => 'KY-023', ref => 'U2', value => 'KY-023 joystick', x => 195, y => 85, w => 15.24,
+                   ['GPIO14', 'BTN_FWD'], ['GPIO27', 'BTN_BACK'], ['GPIO25', 'SDA'], ['GPIO26', 'SCL']]),
+    part(sym => 'KY-023', ref => 'U2', value => 'KY-023 joystick', x => 140, y => 36, w => 15.24,
          left => [['GND', 'GND'], ['+5V', '+3V3'], ['VRx', 'JOY_X'], ['VRy', 'JOY_Y'], ['SW', 'NC']], right => []),
-    part(sym => 'OLED_SSD1306', ref => 'U3', value => 'OLED 0.96in SSD1306 (0x3C)', x => 195, y => 120, w => 15.24,
+    part(sym => 'OLED_SH1106', ref => 'U3', value => 'OLED 1.3in SH1106 (0x3C)', x => 140, y => 62, w => 15.24,
          left => [['GND', 'GND'], ['VCC', '+3V3'], ['SCL', 'SCL'], ['SDA', 'SDA']], right => []),
-    part(sym => 'Push_button', ref => 'SW1', value => 'UP', x => 255, y => 75, w => 10.16,
+    part(sym => 'Push_button', ref => 'SW1', value => 'UP', x => 140, y => 82, w => 10.16,
          left => [['1', 'BTN_UP']], right => [['2', 'GND']]),
-    part(sym => 'Push_button', ref => 'SW2', value => 'DOWN', x => 255, y => 88, w => 10.16,
+    part(sym => 'Push_button', ref => 'SW2', value => 'DOWN', x => 140, y => 95, w => 10.16,
          left => [['1', 'BTN_DOWN']], right => [['2', 'GND']]),
-    part(sym => 'Push_button', ref => 'SW3', value => 'FORWARD', x => 255, y => 101, w => 10.16,
+    part(sym => 'Push_button', ref => 'SW3', value => 'FORWARD', x => 140, y => 108, w => 10.16,
          left => [['1', 'BTN_FWD']], right => [['2', 'GND']]),
-    part(sym => 'Push_button', ref => 'SW4', value => 'BACK', x => 255, y => 114, w => 10.16,
+    part(sym => 'Push_button', ref => 'SW4', value => 'BACK', x => 140, y => 121, w => 10.16,
          left => [['1', 'BTN_BACK']], right => [['2', 'GND']]),
 );

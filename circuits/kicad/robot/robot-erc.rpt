@@ -1,43 +1,43 @@
-ERC report (2026-10-25T11:05:56, Encoding UTF8)
+ERC report (2026-11-27T14:34:10, Encoding UTF8)
 Report includes: Errors, Warnings
 
 ***** Sheet /
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(45.72 mm, 50.80 mm): Symbol BT1 [Battery_2S]
+    @(50.80 mm, 30.48 mm): Symbol BT1 [Battery_2S]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(45.72 mm, 76.20 mm): Symbol U7 [Mini360]
+    @(50.80 mm, 50.80 mm): Symbol U7 [Mini360]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(109.22 mm, 66.04 mm): Symbol U1 [ESP32-S3_board]
+    @(50.80 mm, 86.36 mm): Symbol U1 [ESP32-S3_board]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(109.22 mm, 119.38 mm): Symbol U6 [MPU6050_module]
+    @(50.80 mm, 119.38 mm): Symbol U6 [MPU6050_module]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(180.34 mm, 55.88 mm): Symbol U2 [DRV8833_module]
+    @(50.80 mm, 144.78 mm): Symbol U5 [HC-SR04]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(180.34 mm, 99.06 mm): Symbol U3 [LM393_speed_sensor]
+    @(50.80 mm, 165.10 mm): Symbol R1 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(180.34 mm, 134.62 mm): Symbol U5 [HC-SR04]
+    @(50.80 mm, 177.80 mm): Symbol R2 [R]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(238.76 mm, 45.72 mm): Symbol M1 [TT_motor]
+    @(134.62 mm, 40.64 mm): Symbol U2 [DRV8833_module]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(238.76 mm, 66.04 mm): Symbol M2 [TT_motor]
+    @(134.62 mm, 66.04 mm): Symbol M1 [TT_motor]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(238.76 mm, 99.06 mm): Symbol U4 [LM393_speed_sensor]
+    @(134.62 mm, 83.82 mm): Symbol M2 [TT_motor]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(238.76 mm, 129.54 mm): Symbol R1 [R]
+    @(134.62 mm, 106.68 mm): Symbol U3 [LM393_speed_sensor]
 [lib_symbol_issues]: The current configuration does not include the symbol library 'bloc'
     ; warning
-    @(238.76 mm, 142.24 mm): Symbol R2 [R]
+    @(134.62 mm, 129.54 mm): Symbol U4 [LM393_speed_sensor]
 
  ** ERC messages: 12  Errors 0  Warnings 12
 
