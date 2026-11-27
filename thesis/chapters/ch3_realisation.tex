@@ -58,7 +58,37 @@ to ground.
   \label{fig:sch-con}
 \end{figure}
 
-\plan{Photos of the wired robot and controller. \todo{photos}}
+Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con} show the two boards as wired.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{robot_front.jpg}\\[2pt]\small (a) front
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{robot_side.jpg}\\[2pt]\small (b) side
+  \end{minipage}\\[8pt]
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{robot_top.jpg}\\[2pt]\small (c) top
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{robot_wiring.jpg}\\[2pt]\small (d) wiring, close up
+  \end{minipage}
+  \caption[The robot as built]{The robot as built.}
+  \label{fig:photo-robot}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{controller_closed.jpg}\\[2pt]\small (a) closed
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}\centering
+    \photo[5cm]{controller_open.jpg}\\[2pt]\small (b) open, wiring inside
+  \end{minipage}
+  \caption[The controller as built]{The controller as built.}
+  \label{fig:photo-con}
+\end{figure}
 
 \section{Firmware}
 \label{sec:firmware}
@@ -363,6 +393,13 @@ drive command with the stick at about a third of its travel, so small movements 
 thumb gave large changes of speed. The scale was widened so that full speed is reached near
 the end of the travel (Section~\ref{sec:con-fw}).
 
+\paragraph{The line sensor sits too high.} Line following (requirement FR6) does not work
+yet. The five-channel infrared sensor is held by the long HBloc, which places it too far
+above the floor for the line to be detected reliably. The firmware
+part is written, but the robot needs a new holder that brings the sensor much closer to
+the surface. This is the next mechanical change, and the reason FR6 is still marked as in
+progress.
+
 \paragraph{A slow and heavy first plate.} The first waffle plate, printed before the team had any
 experience with 3D printing, took about 45~hours and weighs about 200~g. It carried the
 robot through most of its development and led to the redesign described in
@@ -407,21 +444,27 @@ controller.
 \paragraph{Procedure.} A flat box is placed in front of the robot at 10, 20, 50 and 100~cm,
 measured with a tape from the front of the sensor, and the distance shown on the
 controller is noted for each.
-\paragraph{Results.} In use, the distance shown on the controller follows the obstacle
-up to 59.9~cm, then stays at 59.9~cm whatever the real distance. This is far below the
-4~m given in the datasheet \cite{hcsr04_datasheet}. \todo{cause: a floor echo is the
-likely one (sensor about 10--11~cm above the floor, beam of about 15\textdegree); check by
-lifting or tilting the sensor towards a wall at 1~m, then write the result; table at 10,
-20 and 50~cm: real, displayed, difference}
+\paragraph{Results.} In use, the distances shown on the controller follow the obstacle,
+including beyond 60~cm. \todo{table at 10, 20, 50 and 100~cm for the left and right
+sensors: real, displayed, difference}
 
 \subsection{T4 and T5: printed parts and mass}
 \paragraph{Fits.} Two dimensions were corrected after the first prints: the hole for the
 jaw screw of the blocs, reduced from 6.2 to 6.0~mm in diameter, and the clearance of the
-glued joints, increased from 0.14 to 0.20~mm per side. \todo{photos of the parts}
+glued joints, increased from 0.14 to 0.20~mm per side. The printed parts are shown in
+Figure~\ref{fig:photo-parts}.
+
+\begin{figure}[htbp]
+  \centering
+  \photo[7cm]{printed_parts.jpg}
+  \caption[The printed parts]{The printed parts of the robot: waffle plate, blocs and motor
+           brackets.}
+  \label{fig:photo-parts}
+\end{figure}
 \paragraph{Print time and mass.} The print time and mass of each part are given in
 Table~\ref{tab:print-cost}. The robot described here is still a prototype. It now
-runs on the two plates of the new design, joined by M6 screws about 60~mm long and nuts instead of the
-printed pillars, and a new set of blocs is being printed. \todo{print time and filament of
+runs on the two plates of the new design, joined by screws and threaded rods instead of
+the printed pillars (Section~\ref{sec:platform}), and a new set of blocs is being printed. \todo{print time and filament of
 the new plates and blocs} Its total
 mass has not been weighed; it is estimated at 0.8 to 1~kg. \todo{weigh the final robot on
 a kitchen scale}
@@ -474,7 +517,7 @@ line sensor (800~DA) and the Flying Fish infrared sensor (500~DA), are not count
 
 \begin{table}[htbp]
   \centering
-  \caption[Electronic parts and their prices]{Electronic parts and the prices paid (DA). \todo{MT3608 price}}
+  \caption[Electronic parts and their prices]{Electronic parts and the prices paid (DA).}
   \label{tab:bom}
   \begin{tabularx}{\textwidth}{@{}X r r r@{}}
     \toprule
@@ -500,19 +543,19 @@ line sensor (800~DA) and the Flying Fish infrared sensor (500~DA), are not count
     Push button & 50 & 4 & 200 \\
     TP4056 module & 200 & 1 & 200 \\
     Single 18650 holder & 200 & 1 & 200 \\
-    OLED 1.3'' (SH1106) & \todo{?} & 1 & \todo{?} \\
-    MT3608 boost converter & \todo{?} & 1 & \todo{?} \\
+    OLED 1.3'' (SH1106) & 1550 & 1 & 1550 \\
+    MT3608 boost converter\textsuperscript{b} & 250 & 1 & 250 \\
     18650 cell, 2000~mAh & 250 & 1 & 250 \\
     Power switch\textsuperscript{a} & 50--200 & 1 & 50--200 \\
-    \textbf{Controller total}\textsuperscript{b} & & & \textbf{3000--3150} \\
+    \textbf{Controller total} & & & \textbf{4800--4950} \\
     \bottomrule
     \multicolumn{4}{@{}l}{\footnotesize \textsuperscript{a} Exact price not remembered.
-      \textsuperscript{b} Without the MT3608 and the OLED.}
+      \textsuperscript{b} Usual price, as remembered.}
   \end{tabularx}
 \end{table}
 
-The electronics of one robot cost 10000~DA, and those of the controller about 3000 to
-3150~DA without the screen and the boost converter, to which the printed parts of Table~\ref{tab:print-cost} add about 1230 to 1290~DA
+The electronics of one robot cost 10000~DA, and those of the controller about 4800 to
+4950~DA, to which the printed parts of Table~\ref{tab:print-cost} add about 1230 to 1290~DA
 of PETG.
 
 \section{Conclusion}

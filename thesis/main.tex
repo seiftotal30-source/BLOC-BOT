@@ -43,6 +43,22 @@
 \fancyfoot[C]{\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\chaptermark}[1]{\markboth{\chaptername~\thechapter.\ #1}{}}
+% Chapter opening pages use the "plain" style: give them the same rule at the top
+% (without the running title) so that every body page looks the same.
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[C]{\thepage}%
+  \renewcommand{\headrulewidth}{0.4pt}}
+
+% Photo slot: shows figures/photos/<name> if the file is there, otherwise a framed box
+% with the expected file name, so photos can be dropped in without editing the text.
+% Usage: \photo[height]{file name with extension}
+\newcommand{\photo}[2][6cm]{%
+  \IfFileExists{figures/photos/#2}%
+    {\includegraphics[width=\linewidth,height=#1,keepaspectratio]{figures/photos/#2}}%
+    {\fbox{\parbox[c][#1][c]{\dimexpr\linewidth-2\fboxsep-2\fboxrule}{\centering
+      \textcolor{red!75!black}{\textbf{PHOTO TO ADD}}\\[4pt]
+      \small\texttt{figures/photos/\detokenize{#2}}}}}}
 
 % Drafting marks. \plan: what a section will contain (blue box). \todo: a fact still
 % missing (red). Both must be gone before submission: grep for them.

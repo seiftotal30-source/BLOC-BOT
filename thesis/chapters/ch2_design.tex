@@ -108,8 +108,15 @@ Besides what the system does, four conditions shaped how it was built.
 BLOC-BOT is made of two separate boards that share no wire: a handheld controller and the
 robot itself. Each has its own microcontroller and its own battery, and the two talk
 only over a wireless ESP-NOW link \cite{espnow_idf} (Section~\ref{sec:espnow}).
-Figure~\ref{fig:architecture} shows both, with the main signals between their parts.
-\todo{photo of the robot and the controller as built, next to the diagram}
+Figure~\ref{fig:architecture} shows both, with the main signals between their parts,
+and Figure~\ref{fig:photo-system} shows them as built.
+
+\begin{figure}[htbp]
+  \centering
+  \photo[7cm]{robot_and_controller.jpg}
+  \caption[The robot and the controller as built]{The robot and the controller as built.}
+  \label{fig:photo-system}
+\end{figure}
 
 The \textbf{controller} is the human side of the system. Built around an ESP32
 \cite{esp32_datasheet}, it reads the joystick and the four buttons, shows a menu and the
@@ -568,8 +575,8 @@ speed, not position or direction; a quadrature encoder would give both, at a hig
 \label{sec:hcsr04}
 At the front of the robot, two HC-SR04 ultrasonic modules, one on the left and one on the
 right, measure the distance to the nearest obstacle on each side. They face forward from
-the upper plate, held in VBlocs. \todo{confirm both sensors are held in VBlocs, and their
-spacing} With two sensors, the robot can tell on which side an obstacle is, which the
+the upper plate, each held in a VBloc. \todo{spacing between the two sensors, centre to
+centre} With two sensors, the robot can tell on which side an obstacle is, which the
 planned obstacle avoidance needs.
 
 \paragraph{Working principle.} The HC-SR04 measures distance by time of flight. When its
@@ -973,8 +980,10 @@ without any change to the bloc or to the plate.
 plate carries the motors, through their brackets, and the caster; the upper plate carries
 the sensors that must see over the robot, such as the two HC-SR04 sensors at the front. The 16 edge
 tabs were designed to receive printed hexagonal pillars joining the two plates. On the
-robot as built, M6 screws about 60~mm long, passed through the tab holes and held by
-nuts, are used instead of the pillars. \todo{measure the screw length; distance between the two plates on the robot as built}
+robot as built, the plates are joined by long screws and threaded rods instead of the
+pillars: four screws, 60~mm long, pass through the outer tab holes at the front and the
+rear, and four threaded rods of about 65 to 70~mm, held by nuts, pass through the inner
+tab holes on the sides. The gap between the two plates is about 60~mm. \todo{screw size: M5 or M6?}
 
 \paragraph{The blocs.} A bloc is a small vise. A sliding jaw, moved by an M6 lead screw
 turned with a knob, clamps the edge of a sensor board against a fixed jaw, so that the same
@@ -982,7 +991,15 @@ bloc accepts boards of different sizes without being reprinted. Two versions exi
 (Figure~\ref{fig:blocs}): HBloc holds a board lying flat, and VBloc holds it upright, which
 is how the HC-SR04 sensors face forward at the front of the robot. A longer HBloc has also been
 designed for the five-channel line sensor. Each bloc is fixed to the plate with a single
-thumb screw.
+thumb screw. Figure~\ref{fig:photo-blocs} shows printed blocs holding sensors on the robot.
+
+\begin{figure}[htbp]
+  \centering
+  \photo[6cm]{blocs_on_robot.jpg}
+  \caption[Printed blocs on the robot]{Printed blocs on the robot: the two VBlocs holding
+           the HC-SR04 sensors at the front.}
+  \label{fig:photo-blocs}
+\end{figure}
 
 \begin{figure}[htbp]
   \centering
