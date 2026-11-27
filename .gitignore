@@ -36,3 +36,6 @@ thesis/references/datasheets/
 
 # KiCad per-user settings
 *.kicad_prl
+
+# demo videos: too large for git, keep a copy on a USB stick
+thesis/results/videos/
