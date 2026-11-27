@@ -4,5 +4,5 @@ HBloc_L (line sensor),28.0,1 h 15,112,117,G-code: CAD/out/hbloc/HBlocL_Ender3Pro
 VBloc,16.4,1 h 15,66,69,G-code: CAD/out/vbloc/VBloc_Ender3Pro_pro.gcode
 HBloc,13.9,0 h 39,56,59,G-code: CAD/out/hbloc/HBloc_Ender3Pro_pro.gcode
 Caster support B,19.4,0 h 41,78,82,G-code: CAD/out/CasterSupportB_Ender5Plus.gcode
-"Waffle plate (old version, in use)",200.0,45 h 00,800,840,"user: ~200 g, 1 d 21 h, early print before the team had experience"
-TOTAL,307.2,50 h 08,1229,1290,
+"Waffle plates (two per robot)",400.0,90 h 00,1600,1680,"user: first plate ~200 g, 1 d 21 h each, used as the reference for a correct print (2026-11-27)"
+TOTAL,507.2,95 h 08,2029,2130,

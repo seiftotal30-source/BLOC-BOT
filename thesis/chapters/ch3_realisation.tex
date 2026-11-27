@@ -28,8 +28,7 @@ tied to 3.3~V, so the driver is always enabled and no GPIO is spent on it, and i
 NC pins, kept from the TB6612FNG board layout, are left open. The right motor's inputs
 are wired to GPIO~17 and~18 in that order but swapped in the firmware, so that both
 wheels turn forward for the same command; changing two constants was simpler than
-rewiring. Finally, the \texttt{ECHO} lines of the two HC-SR04 sensors reach GPIO~12
-(right) and GPIO~10 (left), each through its own
+rewiring. Finally, the HC-SR04's \texttt{ECHO} line reaches GPIO~12 through the
 1~k\(\Omega\)/2~k\(\Omega\) divider of Section~\ref{sec:hcsr04}.
 
 On the controller, the cell is connected to the battery terminals (B+, B$-$) of the
@@ -126,7 +125,7 @@ both projects so that the two ends always agree on them.
     \texttt{drive} & drive commands: reception, mixing, link indicator \\
     \texttt{motor} & PWM output, soft start, failsafe \\
     \texttt{encoders} & wheel-speed measurement \\
-    \texttt{ultrasonic} & the two HC-SR04, pinged in turn, echoes timed by interrupt \\
+    \texttt{ultrasonic} & HC-SR04 (and a second one, prepared), echo timed by interrupt \\
     \texttt{imu} & MPU6050 and the complementary filter \\
     \texttt{bench} & serial commands for bench tests \\
     \texttt{pins\_esp32s3.h} & pin assignment \\
@@ -170,7 +169,7 @@ millimetres and angles in tenths of a degree.
     0xB4 & Bloc \(\to\) Con & roll and pitch (0.1\textdegree), angular rates about
          x, y, z (0.1\textdegree/s) & 11~B & 50~ms \\
     0xB5 & Bloc \(\to\) Con & left and right distances in mm, \(-1\) when no object is
-         in range & 5~B & 100~ms \\
+         in range (left: no sensor fitted yet) & 5~B & 100~ms \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -205,15 +204,15 @@ loop waits for a sensor, so the motor ramp and the failsafe always run on time.
       node distance=3.5mm]
     \node[term] (start) {Power on};
     \node[stp, below=of start] (init) {Set up motors (PWM 20~kHz), ESP-NOW, encoders,
-      MPU6050 (zero the gyroscope), two HC-SR04};
+      MPU6050 (zero the gyroscope), HC-SR04};
     \node[stp, below=of init] (serial) {Read a serial bench-test command, if any};
     \node[stp, below=of serial] (apply) {New drive command? Mix it into left and right
       targets};
     \node[stp, below=of apply] (speed) {Every 100~ms: compute and send wheel speeds};
     \node[stp, below=of speed] (imu) {Read the MPU6050, update the tilt;
       every 50~ms: send it};
-    \node[stp, below=of imu] (us) {Every 50~ms: read the last ping, fire the other HC-SR04;
-      every 100~ms: send both distances};
+    \node[stp, below=of imu] (us) {Every 50~ms: read the last ping, fire the next
+      sensor position; every 100~ms: send the distances};
     \node[stp, below=of us] (motors) {Failsafe check (300~ms), then ramp each motor
       towards its target};
     \node[stp, below=of motors] (wait) {Wait 10~ms};
@@ -229,7 +228,7 @@ loop waits for a sensor, so the motor ramp and the failsafe always run on time.
     \node[isr, right=8mm of apply, yshift=-4mm] (isr) {\textbf{Interrupts, any time}\\
       radio: store drive command and its time\\
       encoders: time each wheel pulse\\
-      echoes: time the ultrasonic pulses};
+      echo: time the ultrasonic pulse};
   \end{tikzpicture}
   \caption[Main loop of the robot firmware]{Main loop of the robot firmware. Dashed: work done in interrupt routines,
            outside the loop.}
@@ -334,12 +333,12 @@ stick, the scaled X and Y values, and the robot's speed in kilometres per hour: 
 average of the two wheel speeds received from the robot, converted from mm/s by the
 factor 0.0036.
 
-\paragraph{Ultrasonic and MPU6050 screens.} The Ultrasonic screen prints the left and right
-distances received from the robot and draws a radar-style view, in which each obstacle
-appears as a dot at the measured distance, the left sensor's dot to the left of the
-centre line and the right sensor's to the right. The sweeping line of this view is only
-an animation: the sensors do not turn, so the dots only show on which side an obstacle
-is, not its exact direction. The MPU6050 screen prints the roll, the pitch and the three angular rates,
+\paragraph{Ultrasonic and MPU6050 screens.} The Ultrasonic screen prints the distances
+received from the robot, labelled L and R, and draws a radar-style view in which an
+obstacle appears as a dot at the measured distance, the right sensor's dot just right of
+the centre line. With only the right sensor fitted, the L reading shows ``\texttt{--}''.
+The sweeping line of this view is only an animation: the sensor does not turn, so the dot
+does not give the exact direction of the obstacle. The MPU6050 screen prints the roll, the pitch and the three angular rates,
 and draws a spirit level whose dot moves with the tilt. Both screens can also read a
 sensor wired directly to the controller, a fallback kept from bench testing that is used
 only when no data arrives from the robot; each screen shows in a corner which source it is
@@ -394,16 +393,20 @@ thumb gave large changes of speed. The scale was widened so that full speed is r
 the end of the travel (Section~\ref{sec:con-fw}).
 
 \paragraph{The line sensor sits too high.} Line following (requirement FR6) does not work
-yet. The five-channel infrared sensor is held by the long HBloc, which places it too far
+yet. The five-channel infrared sensor is held by the long HBloc (HBloc\_L), which places it too far
 above the floor for the line to be detected reliably. The firmware
 part is written, but the robot needs a new holder that brings the sensor much closer to
 the surface. This is the next mechanical change, and the reason FR6 is still marked as in
 progress.
 
-\paragraph{A slow and heavy first plate.} The first waffle plate, printed before the team had any
-experience with 3D printing, took about 45~hours and weighs about 200~g. It carried the
-robot through most of its development and led to the redesign described in
-Section~\ref{sec:platform}.
+\paragraph{Defective plates.} The first waffle plate, printed by the team before it had
+any experience with 3D printing, took about 45~hours and weighs about 200~g. It carried the
+robot through most of its development. The two plates the robot uses now were printed on
+the university's printers, and the print went wrong: their surfaces and edge tabs came
+out defective. They still hold the motors, the caster and the blocs, and the two plates
+can still be joined, so they are used as they are; the print time and mass of the first
+plate are taken as the reference for a correct print (Table~\ref{tab:print-cost}).
+\todo{one sentence on what went wrong with the print, as you will tell the jury}
 
 \section{Tests and results}
 \label{sec:tests}
@@ -445,8 +448,8 @@ controller.
 measured with a tape from the front of the sensor, and the distance shown on the
 controller is noted for each.
 \paragraph{Results.} In use, the distances shown on the controller follow the obstacle,
-including beyond 60~cm. \todo{table at 10, 20, 50 and 100~cm for the left and right
-sensors: real, displayed, difference}
+including beyond 60~cm. \todo{table at 10, 20, 50 and 100~cm: real, displayed,
+difference}
 
 \subsection{T4 and T5: printed parts and mass}
 \paragraph{Fits.} Two dimensions were corrected after the first prints: the hole for the
@@ -463,9 +466,9 @@ Figure~\ref{fig:photo-parts}.
 \end{figure}
 \paragraph{Print time and mass.} The print time and mass of each part are given in
 Table~\ref{tab:print-cost}. The robot described here is still a prototype. It now
-runs on the two plates of the new design, joined by screws and threaded rods instead of
-the printed pillars (Section~\ref{sec:platform}), and a new set of blocs is being printed. \todo{print time and filament of
-the new plates and blocs} Its total
+runs on two plates, joined by screws and threaded rods instead of the printed pillars
+(Section~\ref{sec:platform}), and a new set of blocs is being printed; the figures of the
+table are those of the sliced files, that is of a correct print. Its total
 mass has not been weighed; it is estimated at 0.8 to 1~kg. \todo{weigh the final robot on
 a kitchen scale}
 
@@ -483,8 +486,8 @@ back-up in case a demonstration fails on the day. \todo{which demos the 2--3 vid
 
 \paragraph{Printed parts.} Table~\ref{tab:print-cost} gives the mass, print time and
 material cost of the printed parts. Masses and times are read from the slicer's G-code for
-each part, except the waffle plate in use, an early print for which only the authors' estimate
-is available. The cost is the mass of PETG at 4000~DA per kilogram, with and without a
+each part, except the waffle plates, for which the authors' estimate for the first plate is
+used (Section~\ref{sec:platform}). The cost is the mass of PETG at 4000~DA per kilogram, with and without a
 5~\% allowance for waste.
 
 \begin{table}[htbp]
@@ -501,12 +504,12 @@ is available. The cost is the mass of PETG at 4000~DA per kilogram, with and wit
     VBloc & 16.4 & 1~h~15 & 66 & 69 \\
     HBloc & 13.9 & 0~h~39 & 56 & 59 \\
     Caster support & 19.4 & 0~h~41 & 78 & 82 \\
-    Waffle plate (first version, in use)\textsuperscript{a} & 200.0 & 45~h~00 & 800 & 840 \\
+    Waffle plates (two, 200~g and 45~h each)\textsuperscript{a} & 400.0 & 90~h~00 & 1600 & 1680 \\
     \midrule
-    \textbf{Total} & \textbf{307.2} & \textbf{50~h~08} & \textbf{1229} & \textbf{1290} \\
+    \textbf{Total} & \textbf{507.2} & \textbf{95~h~08} & \textbf{2029} & \textbf{2130} \\
     \bottomrule
-    \multicolumn{5}{@{}l}{\footnotesize \textsuperscript{a} Estimated by the team
-      (about 200~g and 1~day~21~h); all other rows from the G-code.}
+    \multicolumn{5}{@{}l}{\footnotesize \textsuperscript{a} Per plate, the team's estimate for the
+      first plate (about 200~g and 1~day~21~h); all other rows from the G-code.}
   \end{tabularx}
 \end{table}
 
@@ -530,12 +533,12 @@ line sensor (800~DA) and the Flying Fish infrared sensor (500~DA), are not count
     DRV8833 module & 500 & 1 & 500 \\
     Mini360 buck converter & 400 & 1 & 400 \\
     LM393 slotted speed sensor & 500 & 2 & 1000 \\
-    HC-SR04 & 600 & 2 & 1200 \\
+    HC-SR04 & 600 & 1 & 600 \\
     MPU6050 module & 600 & 1 & 600 \\
     Two-cell 18650 holder & 400 & 1 & 400 \\
     18650 cell, 2500~mAh & 1000 & 2 & 2000 \\
     Caster wheel & 300 & 1 & 300 \\
-    \textbf{Robot total} & & & \textbf{10000} \\
+    \textbf{Robot total} & & & \textbf{9400} \\
     \midrule
     \multicolumn{4}{@{}l}{\textit{Controller}} \\
     ESP32 DevKit & 1600 & 1 & 1600 \\
@@ -554,8 +557,8 @@ line sensor (800~DA) and the Flying Fish infrared sensor (500~DA), are not count
   \end{tabularx}
 \end{table}
 
-The electronics of one robot cost 10000~DA, and those of the controller about 4800 to
-4950~DA, to which the printed parts of Table~\ref{tab:print-cost} add about 1230 to 1290~DA
+The electronics of one robot cost 9400~DA, and those of the controller about 4800 to
+4950~DA, to which the printed parts of Table~\ref{tab:print-cost} add about 2030 to 2130~DA
 of PETG.
 
 \section{Conclusion}
