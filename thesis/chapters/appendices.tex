@@ -3,6 +3,11 @@
 \appendix
 \addtocontents{toc}{\protect\renewcommand{\protect\cftchappresnum}{Appendix~}}
 \addtocontents{toc}{\protect\setlength{\protect\cftchapnumwidth}{7.8em}}
+% Running header reads "Appendix A. ..." instead of "Chapter A. ...".
+\renewcommand{\chaptermark}[1]{\markboth{\appendixname~\thechapter.\ #1}{}}
+
+% Appendix A: the startup part (diploma-startup scheme), kept in its own file.
+\input{chapters/startup_annex}
 
 \chapter{Pin maps}
 \label{app:pins}

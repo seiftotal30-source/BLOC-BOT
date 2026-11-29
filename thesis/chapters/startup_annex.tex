@@ -1,0 +1,258 @@
+% Startup annex (diploma-startup scheme, arretes 1275 of 27 Sept 2022 and 008 of 23 Feb 2025),
+% "formula 1": the technical thesis plus a practical part with the business model and the
+% technical and economic sheet. Plan: the six axes of the incubator's guide
+% (startup/Guide_1275_startup pour etudiants incubateur SETIF1.pdf), then the BMC.
+% Facts come from Ch. 2-3; every business figure the authors have not decided is a \todo.
+% Keep it under 30 pages (2022 rule; not confirmed for 008).
+\chapter{Startup project}
+\label{app:startup}
+
+This appendix presents BLOC-BOT as an enterprise project under the diploma-startup scheme of
+Ministerial Order No.~1275 of 27 September 2022, as amended by Order No.~008 of 23 February
+2025. It follows the six axes of the guide given to students by the business incubator of
+Setif~1 University: presentation of the project, innovative aspects, market analysis,
+production and organisation, financial plan and experimental prototype. It closes with the
+Business Model Canvas of the project.
+
+\section{Technical sheet of the project}
+\label{sec:st-sheet}
+
+\begin{table}[H]
+  \centering
+  \caption[Technical sheet of the project]{Technical sheet of the project.}
+  \label{tab:st-sheet}
+  \begin{tabularx}{\textwidth}{@{}l Y@{}}
+    \toprule
+    Trade name & BLOC-BOT \\
+    Project & A modular mobile robot platform with a wireless handheld controller \\
+    Project team & CHARAD Seif Ali, CHETIOUI Wassim (Master 2, Embedded Systems
+                   Electronics, Faculty of Technology, Setif~1 University -- Ferhat Abbas) \\
+    Supervisor & Dr.~HAMANI Miloud \\
+    Support & Business incubator of Setif~1 University \\
+    Nature of the activity & Production and sale of goods \todo{confirm: goods only, or goods
+                             and services such as training} \\
+    Legal form & \todo{legal form planned, e.g.\ SARL, and whether the startup label will be
+                 requested} \\
+    Place of activity & \todo{wilaya and commune} \\
+    State of the project & Working prototype: robot and controller built and tested
+                           (Chapter~\ref{ch:realisation}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Axis 1: Presentation of the project}
+\label{sec:st-axis1}
+
+\subsection{The idea}
+Student robotics teams usually build a new robot for each competition: a new chassis, new
+sensor mounts and new wiring. The authors met this problem in two editions of the Algerian
+Robot Cup (ARC~3 and ARC~4), where the time spent rebuilding left too little time for
+testing, and where an uncertain set of rules led to robots more complicated than the task
+required (Section~\ref{sec:spec}).
+
+BLOC-BOT answers this with a single robot that is reconfigured instead of rebuilt. Its
+sensors are fixed to a 3D-printed plate with a regular hole pattern through printed holders
+called blocs, so that adapting the robot to a new task means choosing and placing modules
+rather than designing them. A handheld controller drives it over a direct wireless link and
+shows the data the robot sends back.
+
+\subsection{Proposed value}
+Against the categories of value listed in the incubator's guide, BLOC-BOT offers the
+following.
+\begin{itemize}
+  \item \textbf{Flexibility.} The same base serves different tasks by moving or changing
+        blocs on the plate (Section~\ref{sec:platform}).
+  \item \textbf{Getting the job done.} A team starts from a robot that already drives,
+        reports its speed, distance and tilt, and stops by itself when the link is lost,
+        and spends its time on the task itself.
+  \item \textbf{Accessibility.} The electronics are common modules bought in Algerian shops
+        (Table~\ref{tab:bom}), and the mechanical parts are printed on an ordinary desktop
+        printer.
+  \item \textbf{Ease of use.} The robot is driven from its own controller, with no
+        computer or phone in the loop.
+\end{itemize}
+
+\subsection{Team}
+The project is carried by two students of the same speciality, who built the robot and the
+controller together.
+\todo{who does what in the company: e.g.\ one in charge of hardware and production, one of
+firmware, sales and customers}
+
+\subsection{Objectives}
+\todo{commercial objectives: what is to be sold in the first, third and fifth year, and the
+market share aimed at}
+
+\subsection{Schedule}
+\todo{schedule table (weeks or months): set-up of the company, first batch of parts, first
+units sold, \ldots}
+
+\section{Axis 2: Innovative aspects}
+\label{sec:st-axis2}
+
+\subsection{Nature of the innovation}
+The innovation is in the way the robot is put together rather than in any single component.
+The plate and the blocs give every sensor a standard way of being mounted and wired, which
+turns a new robot into a new arrangement of existing modules. The controller is a dedicated
+handheld device that talks to the robot directly over ESP-NOW (Section~\ref{sec:espnow}).
+
+\subsection{Fields of innovation}
+In the terms of the guide:
+\begin{itemize}
+  \item \textbf{New features:} a robot base whose sensor layout can be changed in place,
+        with a controller that displays live data from the robot.
+  \item \textbf{New process:} sensor holders that are printed instead of made by hand for
+        each robot, from shared design files.
+  \item \textbf{New customers:} \todo{which customers are not served today, e.g.\ school
+        clubs that cannot design a robot from scratch}
+\end{itemize}
+
+\section{Axis 3: Strategic analysis of the market}
+\label{sec:st-axis3}
+
+\subsection{Market segment}
+\todo{potential market and target segment. Candidates: robotics competition teams,
+university clubs and labs, secondary-school and private training centres, hobbyists.
+Say which one is targeted first, why, and how many there are (number of clubs, ARC teams,
+training centres), with the source of each number}
+
+\subsection{Competition}
+The first alternative is the one the authors used themselves: building a robot from
+scratch for each competition, with the costs in time described in Section~\ref{sec:spec}.
+\todo{other competitors: educational robot kits sold in Algeria or imported (names, prices,
+where they are sold), and their strengths and weaknesses against BLOC-BOT}
+
+\subsection{Marketing strategy}
+\todo{how customers will hear of the product (competitions, university clubs, social
+networks, demonstrations), selling price, and sales channel}
+
+\section{Axis 4: Production plan and organisation}
+\label{sec:st-axis4}
+
+\subsection{Production process}
+One robot and its controller are produced in the following steps, all of which were
+carried out for the prototype.
+\begin{enumerate}
+  \item Printing of the mechanical parts in PETG: the two plates, the motor brackets, the
+        caster support and the blocs, about 95~h of printing for one set
+        (Table~\ref{tab:print-cost}).
+  \item Purchase of the electronic modules (Table~\ref{tab:bom}).
+  \item Assembly and wiring of the robot and of the controller
+        (Section~\ref{sec:wiring}).
+  \item Loading of the firmware on both boards (Section~\ref{sec:firmware}).
+  \item Test of each unit: driving from the controller, feedback on the screen and safety
+        stop when the controller is switched off (Section~\ref{sec:tests}).
+\end{enumerate}
+Printing is the longest step: the two plates alone take about 90 of the 95 hours of one
+set, which sets the output of each printer. \todo{how many printers, and how many units per
+month this allows}
+
+\subsection{Supply}
+The electronic modules are bought from electronics shops in Algeria, at the prices of
+Table~\ref{tab:bom}; the filament is PETG at 4000~DA per kilogram.
+\todo{main suppliers, payment terms and delivery times}
+
+\subsection{Workforce}
+\todo{number of jobs created at the start and their profiles}
+
+\subsection{Main partners}
+The business incubator of Setif~1 University supports the project.
+\todo{other partners: suppliers, clubs, schools, competition organisers, financing bodies}
+
+\section{Axis 5: Financial plan}
+\label{sec:st-axis5}
+
+\subsection{Costs}
+The variable cost of one unit, at the prices paid for the prototype, is the sum of the
+tables of Section~\ref{sec:cost}.
+
+\begin{table}[H]
+  \centering
+  \caption[Variable cost of one robot and controller]{Variable cost of one robot and its
+           controller, at the prices paid for the prototype (DA).}
+  \label{tab:st-unit-cost}
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \toprule
+    Item & Cost (DA) \\
+    \midrule
+    Electronics of the robot (Table~\ref{tab:bom}) & 9400 \\
+    Electronics of the controller (Table~\ref{tab:bom}) & 4800--4950 \\
+    PETG for the printed parts, with 0 to 5~\% waste (Table~\ref{tab:print-cost}) & 2029--2130 \\
+    \midrule
+    \textbf{Total} & \textbf{16\,229--16\,480} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+This total leaves out the screws, threaded rods and nuts that hold the plates together, the
+enclosure of the controller, packaging and labour. \todo{add them, then the fixed costs per
+year: rent, electricity, internet, printer purchase or depreciation, salaries}
+
+\subsection{Turnover}
+\todo{selling price and quantities sold per year, in an optimistic and a pessimistic case,
+in the table below}
+
+\begin{table}[H]
+  \centering
+  \caption[Expected turnover]{Expected turnover (DA).}
+  \label{tab:st-turnover}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    & Year N+1 & Year N+2 & Year N+3 \\
+    \midrule
+    Units sold, pessimistic case & -- & -- & -- \\
+    Units sold, optimistic case & -- & -- & -- \\
+    Selling price (excl.\ tax) & -- & -- & -- \\
+    Turnover, pessimistic case & -- & -- & -- \\
+    Turnover, optimistic case & -- & -- & -- \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Expected income statement and cash plan}
+\todo{income statement over the first year(s) (turnover minus variable and fixed costs),
+working capital need, and the monthly cash plan of the first year, as in the incubator's
+guide; sources of the starting money}
+
+\section{Axis 6: Experimental prototype}
+\label{sec:st-axis6}
+The prototype is the robot and controller described in this thesis. They have been built
+(Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con}) and tested
+(Section~\ref{sec:tests}). The robot is driven from the controller over ESP-NOW, the
+controller displays its wheel speeds, the distance to the obstacle in front and its tilt,
+and the robot stops by itself when the controller is switched off. Line following and
+obstacle avoidance are the next functions (Table~\ref{tab:requirements}). Five videos of
+the prototype in use (Table~\ref{tab:videos}) accompany this thesis and can be shown to the
+jury.
+
+\section{Business Model Canvas}
+\label{sec:st-bmc}
+Table~\ref{tab:st-bmc} gives the nine blocks of the project's Business Model Canvas.
+
+\begin{table}[H]
+  \centering
+  \caption[Business Model Canvas of BLOC-BOT]{Business Model Canvas of BLOC-BOT.}
+  \label{tab:st-bmc}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.6cm} Y@{}}
+    \toprule
+    Block & Content \\
+    \midrule
+    Customer segments & \todo{first target segment, then the others} \\
+    Value proposition & A robot base that is reconfigured with printed blocs instead of
+                        rebuilt for each task; a handheld controller with live data; low cost
+                        and locally available parts. \\
+    Channels & \todo{how the product reaches customers: direct sale, online page, clubs,
+               competitions} \\
+    Customer relationships & \todo{e.g.\ assistance, tutorials, community of users} \\
+    Revenue streams & \todo{sale of complete robots, kits, extra blocs and sensors, training} \\
+    Key resources & The design files of the plate, blocs and controller; the firmware of both
+                    boards; 3D printers; the team's experience of robotics competitions. \\
+    Key activities & Design of new blocs, printing, purchase of modules, assembly and
+                     testing, firmware development. \\
+    Key partners & Business incubator of Setif~1 University; electronics suppliers.
+                   \todo{others} \\
+    Cost structure & Electronic modules and PETG (Table~\ref{tab:st-unit-cost}), printing
+                     time, \todo{fixed costs} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
