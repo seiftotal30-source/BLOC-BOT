@@ -2,8 +2,10 @@
 % "formula 1": the technical thesis plus a practical part with the business model and the
 % technical and economic sheet. Plan: the six axes of the incubator's guide
 % (startup/Guide_1275_startup pour etudiants incubateur SETIF1.pdf), then the BMC.
-% Facts come from Ch. 2-3; every business figure the authors have not decided is a \todo.
-% Keep it under 30 pages (2022 rule; not confirmed for 008).
+% Sources: costs from Ch. 3 tables; market prices from the shops' web pages (29 Nov 2026,
+% in footnotes); product and customers from the user (29 Nov 2026). Prices, volumes and
+% fixed costs are PROPOSALS worked out on 29 Nov 2026 and are stated as assumptions in the
+% text; the authors must confirm them. Keep the annex under 30 pages.
 \chapter{Startup project}
 \label{app:startup}
 
@@ -12,7 +14,9 @@ Ministerial Order No.~1275 of 27 September 2022, as amended by Order No.~008 of 
 2025. It follows the six axes of the guide given to students by the business incubator of
 Setif~1 University: presentation of the project, innovative aspects, market analysis,
 production and organisation, financial plan and experimental prototype. It closes with the
-Business Model Canvas of the project.
+Business Model Canvas of the project. Market prices were read on the sellers' web pages on
+29 November 2026; the selling price, sales volumes and fixed costs are the authors'
+assumptions and are marked as such.
 
 \section{Technical sheet of the project}
 \label{sec:st-sheet}
@@ -24,16 +28,16 @@ Business Model Canvas of the project.
   \begin{tabularx}{\textwidth}{@{}l Y@{}}
     \toprule
     Trade name & BLOC-BOT \\
-    Project & A modular mobile robot platform with a wireless handheld controller \\
+    Product & A complete, open-source, upgradable mobile robot kit: robot, handheld
+              controller and printed blocs \\
     Project team & CHARAD Seif Ali, CHETIOUI Wassim (Master 2, Embedded Systems
                    Electronics, Faculty of Technology, Setif~1 University -- Ferhat Abbas) \\
     Supervisor & Dr.~HAMANI Miloud \\
     Support & Business incubator of Setif~1 University \\
-    Nature of the activity & Production and sale of goods \todo{confirm: goods only, or goods
-                             and services such as training} \\
-    Legal form & \todo{legal form planned, e.g.\ SARL, and whether the startup label will be
-                 requested} \\
-    Place of activity & \todo{wilaya and commune} \\
+    Nature of the activity & Production and sale of goods (robot kits and add-on blocs) \\
+    Planned legal form & Limited liability company (SARL) with two partners, applying for
+                         the \emph{startup} label \\
+    Place of activity & Setif \\
     State of the project & Working prototype: robot and controller built and tested
                            (Chapter~\ref{ch:realisation}) \\
     \bottomrule
@@ -56,35 +60,66 @@ called blocs, so that adapting the robot to a new task means choosing and placin
 rather than designing them. A handheld controller drives it over a direct wireless link and
 shows the data the robot sends back.
 
+The product is sold as a complete kit: the robot, its controller and a set of blocs. It
+works as delivered, so a beginner can drive it at once, and it is open source and
+upgradable, so that a student can study and change how it works and an experienced user
+can extend it with new sensors and functions.
+
 \subsection{Proposed value}
 Against the categories of value listed in the incubator's guide, BLOC-BOT offers the
 following.
 \begin{itemize}
+  \item \textbf{Ease of use.} The robot drives out of the box from its own controller, with
+        no computer or phone in the loop.
   \item \textbf{Flexibility.} The same base serves different tasks by moving or changing
-        blocs on the plate (Section~\ref{sec:platform}).
+        blocs on the plate (Section~\ref{sec:platform}); the hardware designs and firmware
+        are open, so the customisation has no fixed limit.
   \item \textbf{Getting the job done.} A team starts from a robot that already drives,
-        reports its speed, distance and tilt, and stops by itself when the link is lost,
-        and spends its time on the task itself.
-  \item \textbf{Accessibility.} The electronics are common modules bought in Algerian shops
-        (Table~\ref{tab:bom}), and the mechanical parts are printed on an ordinary desktop
+        reports its speed, the distance in front and its tilt, and stops by itself when the
+        link is lost, and spends its time on the task itself.
+  \item \textbf{Performance.} Compared with the simple two-motor kits sold in Algerian shops
+        (Section~\ref{sec:st-axis3}), the kit adds wheel speed sensors, an inertial sensor, a
+        dual-core wireless microcontroller and a controller with a screen.
+  \item \textbf{Accessibility.} The electronics are common modules bought in Algeria
+        (Table~\ref{tab:bom}), and spare parts can be printed on an ordinary desktop
         printer.
-  \item \textbf{Ease of use.} The robot is driven from its own controller, with no
-        computer or phone in the loop.
 \end{itemize}
 
 \subsection{Team}
-The project is carried by two students of the same speciality, who built the robot and the
-controller together.
-\todo{who does what in the company: e.g.\ one in charge of hardware and production, one of
-firmware, sales and customers}
+The two founders are the authors of this thesis, who designed, built and tested the
+prototype together. In the company, the tasks are shared as follows (proposal):
+\begin{itemize}
+  \item \textbf{CHARAD Seif Ali:} production and quality, that is, printing, assembly and
+        testing of the kits, and the robot's firmware.
+  \item \textbf{CHETIOUI Wassim:} design of the plate, blocs and controller, documentation
+        and tutorials, and sales and communication.
+\end{itemize}
 
 \subsection{Objectives}
-\todo{commercial objectives: what is to be sold in the first, third and fifth year, and the
-market share aimed at}
+The objective is to become a reference robot kit for students, clubs and competition teams
+in Algeria. In figures, the plan of Section~\ref{sec:st-axis5} aims at 20 to 50 kits in the
+first year and 50 to 120 kits in the third.
 
 \subsection{Schedule}
-\todo{schedule table (weeks or months): set-up of the company, first batch of parts, first
-units sold, \ldots}
+Table~\ref{tab:st-schedule} gives the main steps of the first year after the defence.
+
+\begin{table}[H]
+  \centering
+  \caption[Schedule of the first year]{Schedule of the first year (months after the
+           defence).}
+  \label{tab:st-schedule}
+  \begin{tabularx}{\textwidth}{@{}X l@{}}
+    \toprule
+    Task & Months \\
+    \midrule
+    Lower line-sensor holder and second ultrasonic sensor (Chapter~\ref{ch:realisation}) & 1--2 \\
+    Registration of the company and application for the startup label & 1--3 \\
+    Purchase of a printer and of the parts of a first batch of 10 kits & 2--3 \\
+    Assembly guide and tutorials; publication of the designs and firmware & 2--4 \\
+    First sales: university clubs, training centres, competition teams & 4--12 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Axis 2: Innovative aspects}
 \label{sec:st-axis2}
@@ -102,35 +137,84 @@ In the terms of the guide:
         with a controller that displays live data from the robot.
   \item \textbf{New process:} sensor holders that are printed instead of made by hand for
         each robot, from shared design files.
-  \item \textbf{New customers:} \todo{which customers are not served today, e.g.\ school
-        clubs that cannot design a robot from scratch}
+  \item \textbf{New customers:} beginners who cannot yet design a robot from scratch, and
+        who get a working robot that they can later open and change.
 \end{itemize}
 
 \section{Axis 3: Strategic analysis of the market}
 \label{sec:st-axis3}
 
 \subsection{Market segment}
-\todo{potential market and target segment. Candidates: robotics competition teams,
-university clubs and labs, secondary-school and private training centres, hobbyists.
-Say which one is targeted first, why, and how many there are (number of clubs, ARC teams,
-training centres), with the source of each number}
+The potential market is everyone who wants to learn or practise robotics. Three groups are
+targeted:
+\begin{itemize}
+  \item \textbf{Beginners:} pupils of robotics training centres and school clubs, and
+        hobbyists, for whom a robot that works out of the box matters most.
+  \item \textbf{Students:} university students and clubs, who can study the firmware and
+        change the robot for their courses and projects.
+  \item \textbf{Researchers and competition teams:} who need a reliable base that they can
+        customise for a test or a competition task.
+\end{itemize}
+The first target is the second group, university students and clubs, because it is the
+one the authors know, it can be reached directly on campus and through competitions such
+as the ARC, and it uses the kit to its full extent.
 
 \subsection{Competition}
-The first alternative is the one the authors used themselves: building a robot from
-scratch for each competition, with the costs in time described in Section~\ref{sec:spec}.
-\todo{other competitors: educational robot kits sold in Algeria or imported (names, prices,
-where they are sold), and their strengths and weaknesses against BLOC-BOT}
+Table~\ref{tab:st-competition} lists the robot kits found in Algerian shops. Their prices
+are those shown on the sellers' web pages on 29 November 2026.
+
+\begin{table}[H]
+  \centering
+  \caption[Robot kits sold in Algeria]{Robot kits sold in Algeria (prices on the sellers'
+           web pages, 29 November 2026).}
+  \label{tab:st-competition}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{4.2cm} Y r@{}}
+    \toprule
+    Kit (seller) & Contents & Price (DA) \\
+    \midrule
+    2WD car chassis (Power Tech)\footnotemark & Acrylic chassis, two geared motors with
+      encoder discs, caster wheel; no board, sensor or battery & 3200 \\
+    2WD Smart Car + obstacle avoider (Power Lab)\footnotemark & Chassis, two geared
+      motors, Arduino UNO, L298N driver, HC-SR04, SG90 servo, battery box & 7000 \\
+    Robotics Kit PICA2.0 (Power Lab)\footnotemark & PIC16F887 controller board, infrared
+      sensors, two gearmotors, programmer & 21\,500 \\
+    Smart car (Aissaoui Schools)\footnotemark & Educational car kit (micro:bit
+      version) & 24\,000 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+\addtocounter{footnote}{-3}\footnotetext{\url{https://powertech-dz.org/product/kits-de-voiture-2-roues/}}
+\stepcounter{footnote}\footnotetext{\url{https://powerlab.dz/product/kit-2wd-smart-car-eviteur-dobstacles/}}
+\stepcounter{footnote}\footnotetext{\url{https://powerlab.dz/product/robotics-kit-pica2-0/} (out of stock)}
+\stepcounter{footnote}\footnotetext{\url{https://shop.aissaouischools.dz/}}
+
+The cheap kits are the direct competitors. They are simple two-motor cars, sold as loose
+parts with no controller, no feedback and no way of changing the sensor layout; their
+strength is their price. The educational kits at 21\,500 to 24\,000~DA target schools and
+are closed products. Against both, BLOC-BOT offers a complete system that works out of the
+box, with a controller and live data, and that stays open and reconfigurable. Its weakness
+is its price compared with the cheap kits, which is why it does not target buyers who only
+want the cheapest car.
 
 \subsection{Marketing strategy}
-\todo{how customers will hear of the product (competitions, university clubs, social
-networks, demonstrations), selling price, and sales channel}
+\begin{itemize}
+  \item \textbf{Visibility:} demonstrations at robotics competitions such as the ARC and in
+        university clubs; videos of the robot on social networks; the open-source
+        repository, which lets users see the product before buying it.
+  \item \textbf{Price:} a price at the level of the educational kits but below them, with
+        a more complete product (Section~\ref{sec:st-axis5}).
+  \item \textbf{Distribution:} direct sale through a social-network page and a classified
+        advertisement site, delivery through national delivery companies, and sale to
+        clubs and training centres by the batch.
+\end{itemize}
 
 \section{Axis 4: Production plan and organisation}
 \label{sec:st-axis4}
 
 \subsection{Production process}
-One robot and its controller are produced in the following steps, all of which were
-carried out for the prototype.
+One kit is produced in the following steps, all of which were carried out for the
+prototype.
 \begin{enumerate}
   \item Printing of the mechanical parts in PETG: the two plates, the motor brackets, the
         caster support and the blocs, about 95~h of printing for one set
@@ -143,32 +227,44 @@ carried out for the prototype.
         stop when the controller is switched off (Section~\ref{sec:tests}).
 \end{enumerate}
 Printing is the longest step: the two plates alone take about 90 of the 95 hours of one
-set, which sets the output of each printer. \todo{how many printers, and how many units per
-month this allows}
+set. With one printer working 20 hours a day (an assumption), one set takes about five days,
+so one printer can produce about six sets a month, or some 70 a year. This sets the plan:
+one printer in the first year, and a second one if sales go beyond that.
 
 \subsection{Supply}
 The electronic modules are bought from electronics shops in Algeria, at the prices of
-Table~\ref{tab:bom}; the filament is PETG at 4000~DA per kilogram.
-\todo{main suppliers, payment terms and delivery times}
+Table~\ref{tab:bom}, and the filament is PETG at 4000~DA per kilogram. Parts are bought by
+batch of ten kits, paid on purchase.
 
 \subsection{Workforce}
-\todo{number of jobs created at the start and their profiles}
+In the first years, the two founders do all the work and are not paid a salary. A first
+employee, for assembly and testing, would be hired when sales pass the capacity of the
+founders.
 
 \subsection{Main partners}
-The business incubator of Setif~1 University supports the project.
-\todo{other partners: suppliers, clubs, schools, competition organisers, financing bodies}
+\begin{itemize}
+  \item The business incubator of Setif~1 University, which supports the project.
+  \item Electronics suppliers and filament sellers.
+  \item University robotics clubs, training centres and competition organisers, as first
+        customers and showcases.
+  \item Financing bodies for young enterprises, such as the Algerian Startup Fund, once the
+        startup label is obtained.
+\end{itemize}
 
 \section{Axis 5: Financial plan}
 \label{sec:st-axis5}
 
 \subsection{Costs}
-The variable cost of one unit, at the prices paid for the prototype, is the sum of the
-tables of Section~\ref{sec:cost}.
+The variable cost of one kit, at the prices paid for the prototype, is given in
+Table~\ref{tab:st-unit-cost}. The parts of Section~\ref{sec:cost} come to 16\,229 to
+16\,480~DA; the screws, threaded rods and nuts of the plates, the printed enclosure of the
+controller and the packaging are not in those tables and are covered by an allowance of
+1500~DA (assumption). The unit cost used below is rounded to 18\,000~DA.
 
 \begin{table}[H]
   \centering
-  \caption[Variable cost of one robot and controller]{Variable cost of one robot and its
-           controller, at the prices paid for the prototype (DA).}
+  \caption[Variable cost of one kit]{Variable cost of one kit (robot, controller and
+           blocs), at the prices paid for the prototype (DA).}
   \label{tab:st-unit-cost}
   \begin{tabularx}{\textwidth}{@{}X r@{}}
     \toprule
@@ -176,42 +272,101 @@ tables of Section~\ref{sec:cost}.
     \midrule
     Electronics of the robot (Table~\ref{tab:bom}) & 9400 \\
     Electronics of the controller (Table~\ref{tab:bom}) & 4800--4950 \\
-    PETG for the printed parts, with 0 to 5~\% waste (Table~\ref{tab:print-cost}) & 2029--2130 \\
+    PETG for the printed parts of the robot, with 0 to 5~\% waste
+      (Table~\ref{tab:print-cost}) & 2029--2130 \\
+    Fasteners, controller enclosure, packaging (allowance) & 1500 \\
     \midrule
-    \textbf{Total} & \textbf{16\,229--16\,480} \\
+    \textbf{Total} & \textbf{17\,729--17\,980} \\
+    \textbf{Rounded, used in the plan} & \textbf{18\,000} \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-This total leaves out the screws, threaded rods and nuts that hold the plates together, the
-enclosure of the controller, packaging and labour. \todo{add them, then the fixed costs per
-year: rent, electricity, internet, printer purchase or depreciation, salaries}
-
-\subsection{Turnover}
-\todo{selling price and quantities sold per year, in an optimistic and a pessimistic case,
-in the table below}
+The fixed costs of a year are given in Table~\ref{tab:st-fixed}. The main investment is a
+3D printer; the Bambu Lab A1 Combo is taken as the reference, at 196\,000~DA in an Algerian
+shop\footnote{\url{https://alger3d.com/produit/bambu-lab-a1}, 29 November 2026.}, spread
+over three years. The other amounts are the authors' estimates.
 
 \begin{table}[H]
   \centering
-  \caption[Expected turnover]{Expected turnover (DA).}
+  \caption[Fixed costs per year]{Fixed costs per year (DA).}
+  \label{tab:st-fixed}
+  \begin{tabularx}{\textwidth}{@{}X r@{}}
+    \toprule
+    Item & Per year \\
+    \midrule
+    3D printer, 196\,000~DA over three years & 65\,333 \\
+    Electricity and internet (estimate, 3000~DA a month) & 36\,000 \\
+    Marketing: sponsored posts, demonstration kits at competitions (estimate) & 30\,000 \\
+    Registration, accounting and administration (estimate) & 50\,000 \\
+    Rent (hosted by the incubator and the founders during the first years) & 0 \\
+    Salaries (founders not paid in the first years) & 0 \\
+    \midrule
+    \textbf{Total} & \textbf{181\,333} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Selling price}
+The selling price is set at \textbf{24\,900~DA} for the complete kit. This is 1.38 times
+the unit cost, leaving a margin of 6900~DA per kit, and it places BLOC-BOT just below the
+educational kits of Table~\ref{tab:st-competition} (21\,500 to 24\,000~DA for closed kits
+without a controller with a screen), with a more complete product. Spare parts and
+additional blocs are sold separately.
+
+\subsection{Turnover}
+Two cases are considered, both within the capacity of one printer in the first year
+(about 70 sets). The quantities are assumptions.
+
+\begin{table}[H]
+  \centering
+  \caption[Expected turnover]{Expected turnover at 24\,900~DA per kit (DA).}
   \label{tab:st-turnover}
   \begin{tabularx}{\textwidth}{@{}X r r r@{}}
     \toprule
     & Year N+1 & Year N+2 & Year N+3 \\
     \midrule
-    Units sold, pessimistic case & -- & -- & -- \\
-    Units sold, optimistic case & -- & -- & -- \\
-    Selling price (excl.\ tax) & -- & -- & -- \\
-    Turnover, pessimistic case & -- & -- & -- \\
-    Turnover, optimistic case & -- & -- & -- \\
+    Kits sold, pessimistic case & 20 & 35 & 50 \\
+    Kits sold, optimistic case & 50 & 80 & 120 \\
+    Turnover, pessimistic case & 498\,000 & 871\,500 & 1\,245\,000 \\
+    Turnover, optimistic case & 1\,245\,000 & 1\,992\,000 & 2\,988\,000 \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\subsection{Expected income statement and cash plan}
-\todo{income statement over the first year(s) (turnover minus variable and fixed costs),
-working capital need, and the monthly cash plan of the first year, as in the incubator's
-guide; sources of the starting money}
+The optimistic case needs a second printer from the second year, which is not counted in
+the fixed costs above.
+
+\subsection{Expected income statement}
+The result of each year is the margin on the kits sold (6900~DA per kit) minus the fixed
+costs (181\,333~DA), as in Table~\ref{tab:st-income}. Taxes are left out: with the startup
+label, a young company can be exempted from the tax on profits for its first years.
+
+\begin{table}[H]
+  \centering
+  \caption[Expected result]{Expected result before tax (DA).}
+  \label{tab:st-income}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    & Year N+1 & Year N+2 & Year N+3 \\
+    \midrule
+    Margin, pessimistic case & 138\,000 & 241\,500 & 345\,000 \\
+    Result, pessimistic case & $-43\,333$ & 60\,167 & 163\,667 \\
+    Margin, optimistic case & 345\,000 & 552\,000 & 828\,000 \\
+    Result, optimistic case & 163\,667 & 370\,667 & 646\,667 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The break-even point is $181\,333 / 6900 \approx 26.3$, that is \textbf{27 kits a year}:
+the pessimistic case loses money in the first year and is profitable from the second.
+
+\subsection{Starting money}
+The money needed to start is the printer (196\,000~DA) and the parts of a first batch of
+ten kits ($10 \times 18\,000 = 180\,000$~DA), that is \textbf{376\,000~DA}. It is to come
+from the founders' own funds, from prizes for student projects, and, once the startup label
+is obtained, from the Algerian Startup Fund. \todo{monthly cash plan of the first year, if
+the jury or the incubator asks for it}
 
 \section{Axis 6: Experimental prototype}
 \label{sec:st-axis6}
@@ -237,22 +392,28 @@ Table~\ref{tab:st-bmc} gives the nine blocks of the project's Business Model Can
     \toprule
     Block & Content \\
     \midrule
-    Customer segments & \todo{first target segment, then the others} \\
-    Value proposition & A robot base that is reconfigured with printed blocs instead of
-                        rebuilt for each task; a handheld controller with live data; low cost
-                        and locally available parts. \\
-    Channels & \todo{how the product reaches customers: direct sale, online page, clubs,
-               competitions} \\
-    Customer relationships & \todo{e.g.\ assistance, tutorials, community of users} \\
-    Revenue streams & \todo{sale of complete robots, kits, extra blocs and sensors, training} \\
+    Customer segments & University students and clubs (first target); beginners in
+                        training centres and school clubs; researchers and competition
+                        teams. \\
+    Value proposition & A complete robot kit that works out of the box, with a handheld
+                        controller and live data; open source and reconfigurable with
+                        printed blocs instead of rebuilt; parts available in Algeria. \\
+    Channels & Social-network page, classified advertisements, demonstrations at
+               competitions and in clubs; national delivery companies; batch sales to
+               clubs and centres. \\
+    Customer relationships & Assembly guide and video tutorials, open-source repository,
+                             direct help by message, community of users. \\
+    Revenue streams & Sale of complete kits (24\,900~DA); sale of extra blocs and spare
+                      parts. \\
     Key resources & The design files of the plate, blocs and controller; the firmware of both
                     boards; 3D printers; the team's experience of robotics competitions. \\
-    Key activities & Design of new blocs, printing, purchase of modules, assembly and
-                     testing, firmware development. \\
-    Key partners & Business incubator of Setif~1 University; electronics suppliers.
-                   \todo{others} \\
-    Cost structure & Electronic modules and PETG (Table~\ref{tab:st-unit-cost}), printing
-                     time, \todo{fixed costs} \\
+    Key activities & Printing, purchase of modules, assembly and testing; design of new
+                     blocs; firmware development; tutorials. \\
+    Key partners & Business incubator of Setif~1 University; electronics and filament
+                   suppliers; university clubs and competition organisers. \\
+    Cost structure & Modules and PETG, about 18\,000~DA per kit
+                     (Table~\ref{tab:st-unit-cost}); fixed costs of about 181\,000~DA a
+                     year, mainly the printer (Table~\ref{tab:st-fixed}). \\
     \bottomrule
   \end{tabularx}
 \end{table}
