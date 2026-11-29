@@ -506,26 +506,29 @@ Table~\ref{tab:videos} and kept with the project files.
 \paragraph{Printed parts.} Table~\ref{tab:print-cost} gives the mass, print time and
 material cost of the printed parts. Masses and times are read from the slicer's G-code for
 each part, except the waffle plates, for which the authors' estimate for the first plate is
-used (Section~\ref{sec:platform}). The cost is the mass of PETG at 4000~DA per kilogram, with and without a
-5~\% allowance for waste.
+used (Section~\ref{sec:platform}). The cost is the mass of PETG at 4900~DA per kilogram,
+the price of a 1~kg roll in an Algerian shop in November
+2026\footnote{\url{https://www.psa-dz.com/}, 29 November 2026. The prototype's filament
+was bought at 4000~DA/kg; the higher current price is used so that the costs are not
+underestimated.}, with and without a 5~\% allowance for waste.
 
 \begin{table}[htbp]
   \centering
-  \caption[Printed parts: mass, print time and cost]{Printed parts: mass, print time and PETG cost at 4000~DA/kg
+  \caption[Printed parts: mass, print time and cost]{Printed parts: mass, print time and PETG cost at 4900~DA/kg
            (\texttt{results/print\_cost/print\_cost.csv}).}
   \label{tab:print-cost}
   \begin{tabularx}{\textwidth}{@{}X r r r r@{}}
     \toprule
     Part & Mass (g) & Print time & Cost (DA) & +5~\% waste \\
     \midrule
-    Motor brackets (left and right) & 29.5 & 1~h~18 & 118 & 124 \\
-    HBloc\_L (line sensor holder) & 28.0 & 1~h~15 & 112 & 117 \\
-    VBloc & 16.4 & 1~h~15 & 66 & 69 \\
-    HBloc & 13.9 & 0~h~39 & 56 & 59 \\
-    Caster support & 19.4 & 0~h~41 & 78 & 82 \\
-    Waffle plates (two, 200~g and 45~h each)\textsuperscript{a} & 400.0 & 90~h~00 & 1600 & 1680 \\
+    Motor brackets (left and right) & 29.5 & 1~h~18 & 145 & 152 \\
+    HBloc\_L (line sensor holder) & 28.0 & 1~h~15 & 137 & 144 \\
+    VBloc & 16.4 & 1~h~15 & 80 & 84 \\
+    HBloc & 13.9 & 0~h~39 & 68 & 72 \\
+    Caster support & 19.4 & 0~h~41 & 95 & 100 \\
+    Waffle plates (two, 200~g and 45~h each)\textsuperscript{a} & 400.0 & 90~h~00 & 1960 & 2058 \\
     \midrule
-    \textbf{Total} & \textbf{507.2} & \textbf{95~h~08} & \textbf{2029} & \textbf{2130} \\
+    \textbf{Total} & \textbf{507.2} & \textbf{95~h~08} & \textbf{2485} & \textbf{2610} \\
     \bottomrule
     \multicolumn{5}{@{}p{\textwidth}@{}}{\footnotesize \textsuperscript{a} Per plate, the team's estimate for the
       first plate (about 200~g and 1~day~21~h); all other rows from the G-code.}
@@ -577,7 +580,7 @@ line sensor (800~DA) and the Flying Fish infrared sensor (500~DA), are not count
 \end{table}
 
 The electronics of one robot cost 9400~DA, and those of the controller about 4800 to
-4950~DA, to which the printed parts of Table~\ref{tab:print-cost} add about 2030 to 2130~DA
+4950~DA, to which the printed parts of Table~\ref{tab:print-cost} add about 2490 to 2610~DA
 of PETG.
 
 \section{Conclusion}
@@ -604,6 +607,6 @@ Table~\ref{tab:requirements}, the result is the following.
 \end{itemize}
 
 The robot's electronics cost 9400~DA and the controller's about 4800 to 4950~DA, with about
-2030 to 2130~DA of PETG for the printed parts, which keeps the platform within the reach of
+2490 to 2610~DA of PETG for the printed parts, which keeps the platform within the reach of
 a student team. The general conclusion that follows sums up the work and the directions in
 which it can be continued.

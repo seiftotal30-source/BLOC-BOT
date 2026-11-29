@@ -1,8 +1,8 @@
 part,mass_g,print_time,cost_DA_no_waste,cost_DA_5pct_waste,source
-Motor brackets (left + right),29.5,1 h 18,118,124,G-code: CAD/out/motor_bracket/MotorBracket_Ender3Pro_pro.gcode
-HBloc_L (line sensor),28.0,1 h 15,112,117,G-code: CAD/out/hbloc/HBlocL_Ender3Pro_pro.gcode
-VBloc,16.4,1 h 15,66,69,G-code: CAD/out/vbloc/VBloc_Ender3Pro_pro.gcode
-HBloc,13.9,0 h 39,56,59,G-code: CAD/out/hbloc/HBloc_Ender3Pro_pro.gcode
-Caster support B,19.4,0 h 41,78,82,G-code: CAD/out/CasterSupportB_Ender5Plus.gcode
-"Waffle plates (two per robot)",400.0,90 h 00,1600,1680,"user: first plate ~200 g, 1 d 21 h each, used as the reference for a correct print (2026-11-27)"
-TOTAL,507.2,95 h 08,2029,2130,
+Motor brackets (left + right),29.5,1 h 18,145,152,G-code: CAD/out/motor_bracket/MotorBracket_Ender3Pro_pro.gcode
+HBloc_L (line sensor),28.0,1 h 15,137,144,G-code: CAD/out/hbloc/HBlocL_Ender3Pro_pro.gcode
+VBloc,16.4,1 h 15,80,84,G-code: CAD/out/vbloc/VBloc_Ender3Pro_pro.gcode
+HBloc,13.9,0 h 39,68,72,G-code: CAD/out/hbloc/HBloc_Ender3Pro_pro.gcode
+Caster support B,19.4,0 h 41,95,100,G-code: CAD/out/CasterSupportB_Ender5Plus.gcode
+"Waffle plates (two per robot)",400.0,90 h 00,1960,2058,"user: first plate ~200 g, 1 d 21 h each, used as the reference for a correct print (2026-11-27)"
+TOTAL,507.2,95 h 08,2485,2610,

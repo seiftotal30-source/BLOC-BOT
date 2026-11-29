@@ -12,7 +12,8 @@ sys.path.insert(0, os.path.dirname(__file__))
 from gcode_filament import AREA, filament_mm  # noqa: E402
 
 DENSITY = 1.27  # g/cm3, typical PETG (check the spool label)
-PRICE = 4.0     # DA per gram: 4000 DA/kg (user, 2026-10-20)
+PRICE = 4.9     # DA per gram: 4900 DA/kg, PSA (psa-dz.com) 1 kg PETG, 29 Nov 2026 (user chose it
+                # over the 4000 DA/kg paid earlier, because of reported PETG price rises)
 WASTE = 0.05    # 0-5 % of the plastic is wasted (user estimate)
 
 GCODE_PARTS = [
