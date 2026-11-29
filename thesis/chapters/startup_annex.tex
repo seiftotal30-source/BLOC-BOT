@@ -65,6 +65,11 @@ works as delivered, so a beginner can drive it at once, and it is open source an
 upgradable, so that a student can study and change how it works and an experienced user
 can extend it with new sensors and functions.
 
+The printed parts are also sold on their own: the waffle plate and the blocs are offered at
+a price kept as close as possible to their production cost. Since the designs are open, a
+user who wants to build or extend a BLOC-BOT without owning a 3D printer can buy the parts
+directly, instead of paying a freelance printing service for them.
+
 \subsection{Proposed value}
 Against the categories of value listed in the incubator's guide, BLOC-BOT offers the
 following.
@@ -82,7 +87,8 @@ following.
         dual-core wireless microcontroller and a controller with a screen.
   \item \textbf{Accessibility.} The electronics are common modules bought in Algeria
         (Table~\ref{tab:bom}), and spare parts can be printed on an ordinary desktop
-        printer.
+        printer; users without a printer can buy the plate and the blocs at close to cost
+        price.
 \end{itemize}
 
 \subsection{Team}
@@ -203,7 +209,9 @@ want the cheapest car.
         university clubs; videos of the robot on social networks; the open-source
         repository, which lets users see the product before buying it.
   \item \textbf{Price:} a price at the level of the educational kits but below them, with
-        a more complete product (Section~\ref{sec:st-axis5}).
+        a more complete product (Section~\ref{sec:st-axis5}); printed parts sold separately
+        at close to cost, which brings in users who build their own robot and makes the
+        platform a common base.
   \item \textbf{Distribution:} direct sale through a social-network page and a classified
         advertisement site, delivery through national delivery companies, and sale to
         clubs and training centres by the batch.
@@ -311,8 +319,34 @@ over three years. The other amounts are the authors' estimates.
 The selling price is set at \textbf{24\,900~DA} for the complete kit. This is 1.38 times
 the unit cost, leaving a margin of 6900~DA per kit, and it places BLOC-BOT just below the
 educational kits of Table~\ref{tab:st-competition} (21\,500 to 24\,000~DA for closed kits
-without a controller with a screen), with a more complete product. Spare parts and
-additional blocs are sold separately.
+without a controller with a screen), with a more complete product.
+
+The printed parts are sold separately at a price kept as low as possible, for users who
+have no printer. Table~\ref{tab:st-parts} gives the proposed prices: the cost of the PETG
+from Table~\ref{tab:print-cost}, with 5~\% waste, plus about a quarter for electricity and
+wear of the printer, rounded (assumption). These sales are not meant to make a profit: they
+spread the platform and bring customers to the kit. Each part also takes printer time,
+45~h for a plate, which is time taken from the kits; the plate is therefore printed to
+order.
+
+\begin{table}[H]
+  \centering
+  \caption[Printed parts sold separately]{Printed parts sold separately: material cost and
+           proposed price (DA).}
+  \label{tab:st-parts}
+  \begin{tabularx}{\textwidth}{@{}X r r r@{}}
+    \toprule
+    Part & Print time & PETG, +5~\% waste & Proposed price \\
+    \midrule
+    Waffle plate & 45~h~00 & 840 & 1050 \\
+    HBloc\_L (line sensor holder) & 1~h~15 & 117 & 150 \\
+    VBloc & 1~h~15 & 69 & 100 \\
+    HBloc & 0~h~39 & 59 & 100 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+These sales are left out of the turnover below, which counts only the kits.
 
 \subsection{Turnover}
 Two cases are considered, both within the capacity of one printer in the first year
@@ -403,8 +437,9 @@ Table~\ref{tab:st-bmc} gives the nine blocks of the project's Business Model Can
                clubs and centres. \\
     Customer relationships & Assembly guide and video tutorials, open-source repository,
                              direct help by message, community of users. \\
-    Revenue streams & Sale of complete kits (24\,900~DA); sale of extra blocs and spare
-                      parts. \\
+    Revenue streams & Sale of complete kits (24\,900~DA); sale of the waffle plate, blocs
+                      and spare parts at close to cost, for users without a printer
+                      (Table~\ref{tab:st-parts}). \\
     Key resources & The design files of the plate, blocs and controller; the firmware of both
                     boards; 3D printers; the team's experience of robotics competitions. \\
     Key activities & Printing, purchase of modules, assembly and testing; design of new
