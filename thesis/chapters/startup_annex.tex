@@ -164,6 +164,31 @@ The first target is the second group, university students and clubs, because it 
 one the authors know, it can be reached directly on campus and through competitions such
 as the ARC, and it uses the kit to its full extent.
 
+Table~\ref{tab:st-personas} describes a typical buyer in each group. The problems and
+buying criteria come from the authors' own experience in clubs and competitions; they are
+assumptions to be checked with the tools of Section~\ref{sec:st-research}.
+
+\begin{table}[H]
+  \centering
+  \caption[Typical buyers]{Typical buyers (assumptions from the authors' experience).}
+  \label{tab:st-personas}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{3.4cm} Y Y@{}}
+    \toprule
+    Buyer & Problem & What decides the purchase \\
+    \midrule
+    Head of a university robotics club (first target) & Builds a new robot for each
+      project or competition; small budget shared by many members & A robot that works
+      at once, that members can open and change, local spare parts \\
+    Competition team & Little time between the rules and the contest; must adapt the
+      sensor layout to each task & Reliability, a sensor layout that changes quickly,
+      live data for tuning \\
+    Beginner (pupil or hobbyist, often bought by a parent) & Cannot yet design a robot
+      from loose parts & Works out of the box, guide and tutorials, price \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \subsection{Market size}
 No count of Algerian robotics clubs was found, so the size of the first segment is
 estimated. Algeria had 50 universities, 13 university centres and 43 other higher-education
@@ -178,6 +203,13 @@ such as a battle-bot contest in Boumerd\`es, the Poly Maze contest of the Nation
 Polytechnic School and student hackathons draw teams that need a robot base.
 
 \subsection{Competition}
+\paragraph{How the competitors were found.} The web pages of Algerian electronics shops
+and educational sellers were searched on 29 November 2026, and a kit was kept when its
+contents and its price were shown. This is not a formal market study: offers made only on
+social networks or through private contacts are missed, stocks and prices change often,
+and the list should be completed by visits to shops and by the interviews of
+Section~\ref{sec:st-research}.
+
 Table~\ref{tab:st-competition} lists the robot kits found in Algerian shops. Their prices
 are those shown on the sellers' web pages on 29 November 2026.
 
@@ -215,18 +247,99 @@ box, with a controller and live data, and that stays open and reconfigurable. It
 is its price compared with the cheap kits, which is why it does not target buyers who only
 want the cheapest car.
 
-\subsection{Marketing strategy}
+\subsection{SWOT analysis}
+Table~\ref{tab:st-swot} sums up the strengths and weaknesses of the project and the
+opportunities and threats of its market.
+
+\begin{table}[H]
+  \centering
+  \caption[SWOT analysis]{SWOT analysis of BLOC-BOT.}
+  \label{tab:st-swot}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y Y@{}}
+    \toprule
+    \textbf{Strengths} & \textbf{Weaknesses} \\
+    \midrule
+    \textbullet~A working prototype, built and tested (Chapter~\ref{ch:realisation})\newline
+    \textbullet~A complete kit: robot, handheld controller with live data, no phone or computer\newline
+    \textbullet~Sensor layout changed with printed blocs instead of a rebuild\newline
+    \textbullet~Electronic modules bought in Algeria; spare parts printable\newline
+    \textbullet~Open designs and firmware\newline
+    \textbullet~The team's experience of two ARC editions
+    &
+    \textbullet~Price well above the cheap two-motor kits\newline
+    \textbullet~About 95~h of printing per set: one printer makes some 70 sets a year\newline
+    \textbullet~No battery protection (BMS, fuse) yet; to be added before any sale\newline
+    \textbullet~Line following not working yet (lower sensor holder in progress)\newline
+    \textbullet~A team of two, without business experience; no kit sold yet
+    \\
+    \midrule
+    \textbf{Opportunities} & \textbf{Threats} \\
+    \midrule
+    \textbullet~Some 200 university clubs (estimate, see Market size) and many competitions\newline
+    \textbullet~Few complete, open kits sold locally (Table~\ref{tab:st-competition})\newline
+    \textbullet~The startup label: incubator support and the Algerian Startup Fund\newline
+    \textbullet~Users of the open designs can create new blocs
+    &
+    \textbullet~Cheap kits and do-it-yourself robots built from loose parts\newline
+    \textbullet~Changes in component and filament prices (PETG went from 4000 to 4900~DA/kg
+      during the project, Section~\ref{sec:cost})\newline
+    \textbullet~Copies, since the designs are open\newline
+    \textbullet~A larger company bringing a similar kit to the market
+    \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Competitive forces}
+The five forces of Porter give the following picture.
 \begin{itemize}
-  \item \textbf{Visibility:} demonstrations at robotics competitions such as the ARC and in
-        university clubs; videos of the robot on social networks; the open-source
-        repository, which lets users see the product before buying it.
-  \item \textbf{Price:} a price at the level of the educational kits but below them, with
-        a more complete product (Section~\ref{sec:st-axis5}); printed parts sold separately
-        at close to cost, which brings in users who build their own robot and makes the
+  \item \textbf{Rivalry between existing sellers: moderate.} Many shops sell cheap
+        two-motor kits, but few sell a complete kit with a controller and live data
+        (Table~\ref{tab:st-competition}).
+  \item \textbf{Threat of new entrants: moderate.} The parts are easy to buy, but bringing
+        mechanics, electronics, firmware and a controller to a kit that works every time
+        takes the kind of development described in this thesis.
+  \item \textbf{Threat of substitutes: high.} A club can build its own robot from loose
+        parts, or buy a cheap kit; BLOC-BOT answers with the time it saves and with blocs
+        that keep the robot useful from one task to the next.
+  \item \textbf{Power of the customers: high.} Students and clubs have small budgets and
+        compare prices; this is why the printed parts are sold at close to cost and the
+        kit's extra price is tied to what it adds.
+  \item \textbf{Power of the suppliers: moderate.} The modules and the filament come from
+        several Algerian shops, but their prices move and some modules are imported;
+        buying by batch of ten kits and keeping the design open to equivalent modules
+        limits this.
+\end{itemize}
+
+\subsection{Marketing mix}
+\begin{itemize}
+  \item \textbf{Product:} the complete kit (robot, controller and a set of blocs), tested
+        before delivery, with an assembly guide and tutorials; the waffle plate, the blocs
+        and spare parts sold separately.
+  \item \textbf{Price:} 24\,900~DA for the kit, about 900~DA above the closed educational
+        kits (Section~\ref{sec:st-axis5}), for a more complete product; printed parts at
+        close to cost, which brings in users who build their own robot and makes the
         platform a common base.
-  \item \textbf{Distribution:} direct sale through a social-network page and a classified
+  \item \textbf{Place:} direct sale through a social-network page and a classified
         advertisement site, delivery through national delivery companies, and sale to
         clubs and competition teams by the batch.
+  \item \textbf{Promotion:} demonstrations at robotics competitions such as the ARC and in
+        university clubs; videos of the robot on social networks; the open-source
+        repository, which lets users see the product before buying it.
+\end{itemize}
+
+\subsection{Checking the assumptions}
+\label{sec:st-research}
+The buyers, prices and volumes of this annex are assumptions. They will be checked during
+the first year with:
+\begin{itemize}
+  \item short interviews with the heads of robotics clubs, starting with the three clubs of
+        Setif~1 University: needs, budget, how a purchase is decided;
+  \item a short questionnaire after each demonstration: interest, the price people would
+        pay, which blocs they would want;
+  \item a record of the first batch of ten kits: assembly and test time, faults found,
+        questions asked by the buyers.
 \end{itemize}
 
 \section{Axis 4: Production plan and organisation}
@@ -420,6 +533,8 @@ the jury or the incubator asks for it}
 
 \section{Axis 6: Experimental prototype}
 \label{sec:st-axis6}
+
+\subsection{Description}
 The prototype is the robot and controller described in this thesis. They have been built
 (Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con}) and tested
 (Section~\ref{sec:tests}). The robot is driven from the controller over ESP-NOW, the
@@ -428,6 +543,79 @@ and the robot stops by itself when the controller is switched off. Line followin
 obstacle avoidance are the next functions (Table~\ref{tab:requirements}). Five videos of
 the prototype in use (Table~\ref{tab:videos}) accompany this thesis and can be shown to the
 jury.
+
+The parts of the prototype, robot and controller, come to 16\,685 to 16\,960~DA at the
+prices of Section~\ref{sec:cost}; this is also the basis of the cost of one kit
+(Table~\ref{tab:st-unit-cost}).
+
+\subsection{Stages of development}
+Table~\ref{tab:st-stages} gives the state of each stage at the time of writing.
+
+\begin{table}[H]
+  \centering
+  \caption[Stages of the prototype]{Stages of the prototype.}
+  \label{tab:st-stages}
+  \small
+  \begin{tabularx}{\textwidth}{@{}X l@{}}
+    \toprule
+    Stage & State \\
+    \midrule
+    Design of the robot, plate, blocs and controller (Chapter~\ref{ch:design}) & Done \\
+    Printing, assembly and wiring of robot and controller (Chapter~\ref{ch:realisation}) & Done \\
+    Bench tests: link, display, safety stop, fits of the printed parts (Section~\ref{sec:tests}) & Done \\
+    Measured tests of speed and distance (T1, T3) & In progress \\
+    Lower line-sensor holder and line following & In progress \\
+    Battery protection (BMS and fuse) & Planned, before any sale \\
+    Assembly guide and tutorials & Planned \\
+    First batch of ten kits, used by a club & Planned \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Evidence}
+Table~\ref{tab:st-evidence} lists what supports the prototype and how it can be checked.
+
+\begin{table}[H]
+  \centering
+  \caption[Evidence for the prototype]{Evidence for the prototype.}
+  \label{tab:st-evidence}
+  \small
+  \begin{tabularx}{\textwidth}{@{}L{4.6cm} l Y@{}}
+    \toprule
+    Evidence & State & How it can be checked \\
+    \midrule
+    Robot and controller working & Built & Shown live at the defence (D1) \\
+    Safety stop when the link is lost & Checked & Shown live (D2) \\
+    Blocs moved on the plate & Built & Shown live (D3) \\
+    Videos of the system in use & 5 recorded & Table~\ref{tab:videos} \\
+    Printed parts and corrected fits & Done & Section~\ref{sec:tests}, Figure~\ref{fig:photo-parts} \\
+    Sales & None yet & Planned with the first batch \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Expected difficulties}
+\begin{table}[H]
+  \centering
+  \caption[Expected difficulties and answers]{Expected difficulties and planned answers.}
+  \label{tab:st-risks}
+  \small
+  \begin{tabularx}{\textwidth}{@{}Y Y@{}}
+    \toprule
+    Difficulty & Planned answer \\
+    \midrule
+    Printing capacity, about 70 sets a year per printer & Second printer when sales pass
+      it (Section~\ref{sec:st-axis5}); plates printed to order \\
+    Safety of the 2S lithium pack & BMS and fuse on every kit before any sale \\
+    Changes in component prices & Purchase by batch of ten kits; price reviewed once a
+      year \\
+    Questions and repairs from buyers & Assembly guide, video tutorials, spare parts
+      sold at close to cost \\
+    Copies of the open designs & A kit that is assembled and tested, with support; the
+      name and the community of users \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Business Model Canvas}
 \label{sec:st-bmc}
