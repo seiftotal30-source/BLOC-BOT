@@ -16,6 +16,11 @@
 #ifndef OLED_SCL
 #define OLED_SCL 26
 #endif
+// the oled is glued upside down in the case: U8G2_R2 turns the picture 180 deg.
+// drawing only: the buttons and the joystick are read exactly as before
+#ifndef OLED_ROTATION
+#define OLED_ROTATION U8G2_R2
+#endif
 
 // buttons to gnd, internal pull-ups
 // gpio 12 is a strapping pin: never add an external pull-up on it
