@@ -1,0 +1,81 @@
+% BLOC-BOT startup annex -- a separate document from the thesis (main.tex), as the
+% diploma-startup scheme asks. Build main.tex first (its .aux files give the thesis numbers
+% quoted here), then:  latexmk -pdf -interaction=nonstopmode startup.tex
+\documentclass[12pt,a4paper]{report}
+
+\input{preamble} % same fonts, tables and layout as the thesis
+\input{title_main}
+
+% References to the thesis: \ref{T-label} reads the thesis's own numbers from main.aux.
+\usepackage{xr}
+\externaldocument[T-]{main}
+
+% Long source URLs in footnotes may break after a hyphen or a slash.
+\def\UrlBreaks{\do\/\do-}
+
+% No chapters in this document: sections, tables and figures are numbered 1, 2, 3...
+\renewcommand{\thesection}{\arabic{section}}
+\renewcommand{\thetable}{\arabic{table}}
+\renewcommand{\thefigure}{\arabic{figure}}
+\counterwithout{table}{chapter}
+\counterwithout{figure}{chapter}
+
+% Running header: the document name on every body page.
+\fancyhf{}
+\fancyhead[L]{\small BLOC-BOT -- Startup project annex}
+\fancyfoot[C]{\thepage}
+
+\begin{document}
+
+% ---------------------------------------------------------------- cover
+\begin{titlepage}
+\centering
+{\small People's Democratic Republic of Algeria}\\[2pt]
+{\small Ministry of Higher Education and Scientific Research}\\[14pt]
+
+\begin{minipage}[c]{0.62\textwidth}
+  \raggedright\small
+  Setif 1 University -- Ferhat Abbas\\
+  Faculty of Technology, Department of Electronics\\
+  Business incubator of Setif 1 University
+\end{minipage}%
+\begin{minipage}[c]{0.3\textwidth}
+  \raggedleft\includegraphics[width=3.2cm]{figures/ufas-logo.jpeg}
+\end{minipage}
+
+\vfill
+{\fontsize{26}{30}\selectfont\bfseries Startup project annex}\\[0.4cm]
+{\large Diploma-startup scheme\\[2pt]
+Ministerial Order No.~1275 of 27 September 2022,\\
+as amended by Order No.~008 of 23 February 2025}
+
+\vfill
+{\fontsize{40}{44}\selectfont\bfseries BLOC-BOT}\\[0.4cm]
+{\Large A modular, open-source robotics kit for learning and competitions}
+
+\vfill
+{\large Annex to the Master's thesis}\\[0.2cm]
+\parbox{13cm}{\centering\large\itshape \thesistitle: \thesissubtitle}\\[0.3cm]
+{\small Speciality: Embedded Systems Electronics}
+
+\vfill
+{\large\bfseries Project holders}\\[0.25cm]
+{\large Mr. CHARAD Seif Ali \quad and \quad Mr. CHETIOUI Wassim}\\[0.6cm]
+{\large\bfseries Supervisor}\\[0.25cm]
+{\large Dr. HAMANI Miloud}
+
+\vfill
+Academic year 2025--2026
+\end{titlepage}
+
+% ---------------------------------------------------------------- contents
+\pagenumbering{roman}
+\tableofcontents
+\listoftables
+
+\cleardoublepage
+\pagenumbering{arabic}
+\pagestyle{fancy}
+\input{chapters/startup_annex}
+
+\end{document}

@@ -6,10 +6,13 @@
 % in footnotes); product and customers from the user (29 Nov 2026). Prices, volumes and
 % fixed costs are PROPOSALS worked out on 29 Nov 2026 and are stated as assumptions in the
 % text; the authors must confirm them. Keep the annex under 30 pages.
-\chapter{Startup project}
-\label{app:startup}
+% Built as its own document by startup.tex (not part of main.tex). References with the
+% "T-" prefix point to labels of the thesis, read from main.aux through the xr package.
 
-This appendix presents BLOC-BOT as an enterprise project under the diploma-startup scheme of
+\section*{About this document}
+\addcontentsline{toc}{section}{About this document}
+
+This document presents BLOC-BOT as an enterprise project under the diploma-startup scheme of
 Ministerial Order No.~1275 of 27 September 2022, as amended by Order No.~008 of 23 February
 2025. It follows the six axes of the guide given to students by the business incubator of
 Setif~1 University: presentation of the project, innovative aspects, market analysis,
@@ -17,6 +20,12 @@ production and organisation, financial plan and experimental prototype. It close
 Business Model Canvas of the project. Market prices were read on the sellers' web pages on
 29 November 2026; the selling price, sales volumes and fixed costs are the authors'
 assumptions and are marked as such.
+
+This annex is submitted with the Master's thesis of the same authors, \emph{\thesistitle:
+\thesissubtitle}, which describes the design, realisation and tests of the prototype. A
+reference such as ``Table~\ref{T-tab:bom} of the thesis'' or ``Chapter~\ref{T-ch:realisation}
+of the thesis'' points to that document; every other table and section number refers to
+this annex.
 
 \section{Technical sheet of the project}
 \label{sec:st-sheet}
@@ -39,7 +48,7 @@ assumptions and are marked as such.
                          the \emph{startup} label \\
     Place of activity & Setif \\
     State of the project & Working prototype: robot and controller built and tested
-                           (Chapter~\ref{ch:realisation}) \\
+                           (Chapter~\ref{T-ch:realisation} of the thesis) \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -52,7 +61,7 @@ Student robotics teams usually build a new robot for each competition: a new cha
 sensor mounts and new wiring. The authors met this problem in two editions of the Algerian
 Robot Cup (ARC~3 and ARC~4), where the time spent rebuilding left too little time for
 testing, and where an uncertain set of rules led to robots more complicated than the task
-required (Section~\ref{sec:spec}).
+required (Section~\ref{T-sec:spec} of the thesis).
 
 BLOC-BOT answers this with a single robot that is reconfigured instead of rebuilt. Its
 sensors are fixed to a 3D-printed plate with a regular hole pattern through printed holders
@@ -77,7 +86,7 @@ following.
   \item \textbf{Ease of use.} The robot drives out of the box from its own controller, with
         no computer or phone in the loop.
   \item \textbf{Flexibility.} The same base serves different tasks by moving or changing
-        blocs on the plate (Section~\ref{sec:platform}); the hardware designs and firmware
+        blocs on the plate (Section~\ref{T-sec:platform} of the thesis); the hardware designs and firmware
         are open, so the customisation has no fixed limit.
   \item \textbf{Getting the job done.} A team starts from a robot that already drives,
         reports its speed, the distance in front and its tilt, and stops by itself when the
@@ -86,13 +95,13 @@ following.
         (Section~\ref{sec:st-axis3}), the kit adds wheel speed sensors, an inertial sensor, a
         dual-core wireless microcontroller and a controller with a screen.
   \item \textbf{Accessibility.} The electronics are common modules bought in Algeria
-        (Table~\ref{tab:bom}), and spare parts can be printed on an ordinary desktop
+        (Table~\ref{T-tab:bom} of the thesis), and spare parts can be printed on an ordinary desktop
         printer; users without a printer can buy the plate and the blocs at close to cost
         price.
 \end{itemize}
 
 \subsection{Team}
-The two founders are the authors of this thesis, who designed, built and tested the
+The two founders are the authors of the thesis, who designed, built and tested the
 prototype together. In the company, the tasks are shared as follows (proposal):
 \begin{itemize}
   \item \textbf{CHARAD Seif Ali:} production and quality, that is, printing, assembly and
@@ -118,7 +127,7 @@ Table~\ref{tab:st-schedule} gives the main steps of the first year after the def
     \toprule
     Task & Months \\
     \midrule
-    Lower line-sensor holder and second ultrasonic sensor (Chapter~\ref{ch:realisation}) & 1--2 \\
+    Lower line-sensor holder and second ultrasonic sensor (Chapter~\ref{T-ch:realisation} of the thesis) & 1--2 \\
     Registration of the company and application for the startup label & 1--3 \\
     Purchase of a printer and of the parts of a first batch of 10 kits & 2--3 \\
     Assembly guide and tutorials; publication of the designs and firmware & 2--4 \\
@@ -134,7 +143,7 @@ Table~\ref{tab:st-schedule} gives the main steps of the first year after the def
 The innovation is in the way the robot is put together rather than in any single component.
 The plate and the blocs give every sensor a standard way of being mounted and wired, which
 turns a new robot into a new arrangement of existing modules. The controller is a dedicated
-handheld device that talks to the robot directly over ESP-NOW (Section~\ref{sec:espnow}).
+handheld device that talks to the robot directly over ESP-NOW (Section~\ref{T-sec:espnow} of the thesis).
 
 \subsection{Fields of innovation}
 In the terms of the guide:
@@ -260,7 +269,7 @@ opportunities and threats of its market.
     \toprule
     \textbf{Strengths} & \textbf{Weaknesses} \\
     \midrule
-    \textbullet~A working prototype, built and tested (Chapter~\ref{ch:realisation})\newline
+    \textbullet~A working prototype, built and tested (Chapter~\ref{T-ch:realisation} of the thesis)\newline
     \textbullet~A complete kit: robot, handheld controller with live data, no phone or computer\newline
     \textbullet~Sensor layout changed with printed blocs instead of a rebuild\newline
     \textbullet~Electronic modules bought in Algeria; spare parts printable\newline
@@ -283,7 +292,7 @@ opportunities and threats of its market.
     &
     \textbullet~Cheap kits and do-it-yourself robots built from loose parts\newline
     \textbullet~Changes in component and filament prices (PETG went from 4000 to 4900~DA/kg
-      during the project, Section~\ref{sec:cost})\newline
+      during the project, Section~\ref{T-sec:cost} of the thesis)\newline
     \textbullet~Copies, since the designs are open\newline
     \textbullet~A larger company bringing a similar kit to the market
     \\
@@ -299,7 +308,7 @@ The five forces of Porter give the following picture.
         (Table~\ref{tab:st-competition}).
   \item \textbf{Threat of new entrants: moderate.} The parts are easy to buy, but bringing
         mechanics, electronics, firmware and a controller to a kit that works every time
-        takes the kind of development described in this thesis.
+        takes the kind of development described in the thesis.
   \item \textbf{Threat of substitutes: high.} A club can build its own robot from loose
         parts, or buy a cheap kit; BLOC-BOT answers with the time it saves and with blocs
         that keep the robot useful from one task to the next.
@@ -351,13 +360,13 @@ prototype.
 \begin{enumerate}
   \item Printing of the mechanical parts in PETG: the two plates, the motor brackets, the
         caster support and the blocs, about 95~h of printing for one set
-        (Table~\ref{tab:print-cost}).
-  \item Purchase of the electronic modules (Table~\ref{tab:bom}).
+        (Table~\ref{T-tab:print-cost} of the thesis).
+  \item Purchase of the electronic modules (Table~\ref{T-tab:bom} of the thesis).
   \item Assembly and wiring of the robot and of the controller
-        (Section~\ref{sec:wiring}).
-  \item Loading of the firmware on both boards (Section~\ref{sec:firmware}).
+        (Section~\ref{T-sec:wiring} of the thesis).
+  \item Loading of the firmware on both boards (Section~\ref{T-sec:firmware} of the thesis).
   \item Test of each unit: driving from the controller, feedback on the screen and safety
-        stop when the controller is switched off (Section~\ref{sec:tests}).
+        stop when the controller is switched off (Section~\ref{T-sec:tests} of the thesis).
 \end{enumerate}
 Printing is the longest step: the two plates alone take about 90 of the 95 hours of one
 set. With one printer working 20 hours a day (an assumption), one set takes about five days,
@@ -366,7 +375,7 @@ one printer in the first year, and a second one if sales go beyond that.
 
 \subsection{Supply}
 The electronic modules are bought from electronics shops in Algeria, at the prices of
-Table~\ref{tab:bom}, and the filament is PETG at 4900~DA per kilogram. Parts are bought by
+Table~\ref{T-tab:bom} of the thesis, and the filament is PETG at 4900~DA per kilogram. Parts are bought by
 batch of ten kits, paid on purchase.
 
 \subsection{Workforce}
@@ -388,9 +397,9 @@ founders.
 \label{sec:st-axis5}
 
 \subsection{Costs}
-The variable cost of one kit, at the prices of Section~\ref{sec:cost} (the electronics at
+The variable cost of one kit, at the prices of Section~\ref{T-sec:cost} of the thesis (the electronics at
 the prices paid for the prototype, the PETG at its current price of 4900~DA/kg), is given
-in Table~\ref{tab:st-unit-cost}. The parts of Section~\ref{sec:cost} come to 16\,685 to
+in Table~\ref{tab:st-unit-cost}. The parts of Section~\ref{T-sec:cost} of the thesis come to 16\,685 to
 16\,960~DA; the screws, threaded rods and nuts of the plates, the printed enclosure of the
 controller and the packaging are not in those tables and are covered by an allowance of
 1500~DA (assumption). The unit cost used below is rounded to 18\,500~DA.
@@ -404,10 +413,10 @@ controller and the packaging are not in those tables and are covered by an allow
     \toprule
     Item & Cost (DA) \\
     \midrule
-    Electronics of the robot (Table~\ref{tab:bom}) & 9400 \\
-    Electronics of the controller (Table~\ref{tab:bom}) & 4800--4950 \\
+    Electronics of the robot (Table~\ref{T-tab:bom} of the thesis) & 9400 \\
+    Electronics of the controller (Table~\ref{T-tab:bom} of the thesis) & 4800--4950 \\
     PETG for the printed parts of the robot, with 0 to 5~\% waste
-      (Table~\ref{tab:print-cost}) & 2485--2610 \\
+      (Table~\ref{T-tab:print-cost} of the thesis) & 2485--2610 \\
     Fasteners, controller enclosure, packaging (allowance) & 1500 \\
     \midrule
     \textbf{Total} & \textbf{18\,185--18\,460} \\
@@ -450,7 +459,7 @@ assembled, tested and driven from its own controller with live data.
 
 The printed parts are sold separately at a price kept as low as possible, for users who
 have no printer. Table~\ref{tab:st-parts} gives the proposed prices: the cost of the PETG
-from Table~\ref{tab:print-cost}, with 5~\% waste, plus about a quarter for electricity and
+from Table~\ref{T-tab:print-cost} of the thesis, with 5~\% waste, plus about a quarter for electricity and
 wear of the printer, rounded up to the nearest 10~DA (assumption). These sales are not meant to make a profit: they
 spread the platform and bring customers to the kit. Each part also takes printer time,
 45~h for a plate, which is time taken from the kits; the plate is therefore printed to
@@ -535,17 +544,17 @@ the jury or the incubator asks for it}
 \label{sec:st-axis6}
 
 \subsection{Description}
-The prototype is the robot and controller described in this thesis. They have been built
-(Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con}) and tested
-(Section~\ref{sec:tests}). The robot is driven from the controller over ESP-NOW, the
+The prototype is the robot and controller described in the thesis. They have been built
+(Figures~\ref{T-fig:photo-robot} and~\ref{T-fig:photo-con} of the thesis) and tested
+(Section~\ref{T-sec:tests} of the thesis). The robot is driven from the controller over ESP-NOW, the
 controller displays its wheel speeds, the distance to the obstacle in front and its tilt,
 and the robot stops by itself when the controller is switched off. Line following and
-obstacle avoidance are the next functions (Table~\ref{tab:requirements}). Five videos of
-the prototype in use (Table~\ref{tab:videos}) accompany this thesis and can be shown to the
+obstacle avoidance are the next functions (Table~\ref{T-tab:requirements} of the thesis). Five videos of
+the prototype in use (Table~\ref{T-tab:videos} of the thesis) accompany the thesis and can be shown to the
 jury.
 
 The parts of the prototype, robot and controller, come to 16\,685 to 16\,960~DA at the
-prices of Section~\ref{sec:cost}; this is also the basis of the cost of one kit
+prices of Section~\ref{T-sec:cost} of the thesis; this is also the basis of the cost of one kit
 (Table~\ref{tab:st-unit-cost}).
 
 \subsection{Stages of development}
@@ -560,9 +569,9 @@ Table~\ref{tab:st-stages} gives the state of each stage at the time of writing.
     \toprule
     Stage & State \\
     \midrule
-    Design of the robot, plate, blocs and controller (Chapter~\ref{ch:design}) & Done \\
-    Printing, assembly and wiring of robot and controller (Chapter~\ref{ch:realisation}) & Done \\
-    Bench tests: link, display, safety stop, fits of the printed parts (Section~\ref{sec:tests}) & Done \\
+    Design of the robot, plate, blocs and controller (Chapter~\ref{T-ch:design} of the thesis) & Done \\
+    Printing, assembly and wiring of robot and controller (Chapter~\ref{T-ch:realisation} of the thesis) & Done \\
+    Bench tests: link, display, safety stop, fits of the printed parts (Section~\ref{T-sec:tests} of the thesis) & Done \\
     Measured tests of speed and distance (T1, T3) & In progress \\
     Lower line-sensor holder and line following & In progress \\
     Battery protection (BMS and fuse) & Planned, before any sale \\
@@ -587,8 +596,8 @@ Table~\ref{tab:st-evidence} lists what supports the prototype and how it can be 
     Robot and controller working & Built & Shown live at the defence (D1) \\
     Safety stop when the link is lost & Checked & Shown live (D2) \\
     Blocs moved on the plate & Built & Shown live (D3) \\
-    Videos of the system in use & 5 recorded & Table~\ref{tab:videos} \\
-    Printed parts and corrected fits & Done & Section~\ref{sec:tests}, Figure~\ref{fig:photo-parts} \\
+    Videos of the system in use & 5 recorded & Table~\ref{T-tab:videos} of the thesis \\
+    Printed parts and corrected fits & Done & Thesis, Section~\ref{T-sec:tests} and Figure~\ref{T-fig:photo-parts} \\
     Sales & None yet & Planned with the first batch \\
     \bottomrule
   \end{tabularx}
