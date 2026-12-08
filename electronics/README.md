@@ -2,7 +2,8 @@
 
 Status: **proposed** (2026-10-06; motor driver changed to the DRV8833 on 2026-10-10).
 
-> **2026-12-08: the robot now runs on a classic ESP32-S board** (the S3 was most likely fried).
+> **2026-12-08: temporary stand-in, a classic ESP32-S board** (the S3 was most likely fried and
+> there is no time to get another). The thesis and circuit pictures stay on the S3.
 > The S3 pin map below is kept for reference; the current wiring is in
 > [`WIRING_ESP32.md`](WIRING_ESP32.md) and [`../PINS.md`](../PINS.md).
 

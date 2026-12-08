@@ -1,7 +1,9 @@
 # Bloc wiring on the ESP32-S board
 
-The robot moved from the ESP32-S3-DevKitC-1 to a classic **ESP32-S** board (ESP-WROOM-32 /
-NodeMCU-32S style) on 2026-12-08, because the S3 was most likely fried. Everything else stays
+A **temporary stand-in**: since 2026-12-08 the robot runs on a classic **ESP32-S** board
+(ESP-WROOM-32 / NodeMCU-32S style), because the S3 was most likely fried and there is no time
+to get another. The thesis and the circuit pictures stay on the S3; this file is only for
+wiring the stand-in. Everything else stays
 the same: DRV8833, TT motors, LM393 encoders, MPU6050, 5-channel line bar, two HC-SR04, 2S pack
 and 5 V buck. Only the ESP32 end of each wire moves. Pin list: [`../PINS.md`](../PINS.md);
 firmware: `include/pins_esp32.h`, build and upload with `pio run -e esp32 -t upload`.

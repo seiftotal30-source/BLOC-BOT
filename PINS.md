@@ -39,7 +39,8 @@ reads only work on ADC1: 32–39.
 
 ## Bloc: robot (ESP32-S board, classic ESP32, `src/` + `include/pins_esp32.h`)
 
-Moved from the ESP32-S3 on 2026-12-08: the S3 was most likely fried. Build with
+Temporary stand-in since 2026-12-08: the S3 was most likely fried and there is no time to get
+another one. The thesis and the circuit pictures stay on the S3. Build with
 `pio run -e esp32` (the default). Step-by-step wiring: [`electronics/WIRING_ESP32.md`](electronics/WIRING_ESP32.md).
 
 GPIO numbers are the same on every ESP32-S / NodeMCU-32S / ESP-WROOM-32 board; only the printed

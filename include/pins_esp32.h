@@ -2,7 +2,7 @@
 #define PINS_ESP32_H
 
 // robot pins, classic esp32 (esp32-s / esp-wroom-32 boards, e.g. nodemcu-32s), see PINS.md
-// replaces the esp32-s3 (pins_esp32s3.h), which was most likely fried
+// temporary stand-in for the esp32-s3 (pins_esp32s3.h), which was most likely fried
 // do not use 6-11 (flash), 1/3 (usb serial), 0/2/5/12/15 for inputs that can be pulled
 // at boot. 34-39 are input-only and have no pull-ups. with esp-now on, analog only on adc1 (32-39)
 
