@@ -1,5 +1,5 @@
 // BLOC-BOT robot (bloc)
-// esp32 (esp32-s board; the s3 still builds with -e esp32s3), drv8833 + 2 tt motors, lm393 encoders, hc-sr04, mpu6050, 5-channel line sensor
+// esp32-s3, drv8833 + 2 tt motors, lm393 encoders, hc-sr04, mpu6050, 5-channel line sensor
 // driven by the controller (con) over esp-now
 
 #include <Arduino.h>

@@ -2,7 +2,7 @@
 #define ULTRASONIC_H
 
 // two hc-sr04 at the front, echo through a 1k/2k divider on each:
-// left trig 4 / echo 23, right trig 16 / echo 17 on the esp32 (pins.h)
+// left trig 39 / echo 10, right trig 11 / echo 12
 void initUltrasonic();
 void setUltrasonicPrint(bool on);  // bench test: print both distances on serial at 10 Hz
 bool ultrasonicPrinting();
