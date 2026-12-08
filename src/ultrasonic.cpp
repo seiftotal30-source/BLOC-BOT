@@ -15,7 +15,7 @@ struct Sonar {
     int16_t mm;  // last result, -1 = nothing in range
 };
 
-// [0] left (trig 39, echo 10), [1] right (trig 11, echo 12)
+// [0] left, [1] right (pins in pins.h)
 #ifdef ULTRASONIC2_TRIG_PIN
 static Sonar sonars[] = {
     {ULTRASONIC2_TRIG_PIN, ULTRASONIC2_ECHO_PIN, 0, 0, false, -1},

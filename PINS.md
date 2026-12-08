@@ -1,6 +1,6 @@
 # BLOC-BOT pin map
 
-One list for both boards, taken from the code on `main` (2026-10-22). Check a pin here before
+One list for both boards, taken from the code (robot board changed on 2026-12-08). Check a pin here before
 wiring anything new, and update this file in the same commit when a pin changes.
 
 - **In code**: used by the firmware on `main`.
@@ -37,35 +37,42 @@ Free: 4, 16, 17, 19, 21, 22, 23, 32, 33, 36 (VP), 39 (VN). Suggested: 36 for bat
 Avoid: 0, 2, 15 (strapping), 6–11 (flash), 1 / 3 (USB serial). With ESP-NOW on, analog
 reads only work on ADC1: 32–39.
 
-## Bloc: robot (ESP32-S3-DevKitC-1 N16R8, `src/` + `include/pins_esp32s3.h`)
+## Bloc: robot (ESP32-S board, classic ESP32, `src/` + `include/pins_esp32.h`)
+
+Moved from the ESP32-S3 on 2026-12-08: the S3 was most likely fried. Build with
+`pio run -e esp32` (the default). Step-by-step wiring: [`electronics/WIRING_ESP32.md`](electronics/WIRING_ESP32.md).
+
+GPIO numbers are the same on every ESP32-S / NodeMCU-32S / ESP-WROOM-32 board; only the printed
+labels differ (VP = 36, VN = 39).
 
 | GPIO | Use | Status | Notes |
 |---|---|---|---|
-| 13 / 16 | DRV8833 AIN1 / AIN2, left motor | in code | 13 replaced 15, which kept failing on forward. Forward is pwm on 16 (`MOTOR_LEFT_IN1` = 16), so a + speed turns the wheel forward |
-| 18 / 17 | DRV8833 BIN1 / BIN2, right motor | in code | forward is pwm on 17 (`MOTOR_RIGHT_IN1` = 17) |
-| 40 / 41 | LM393 encoders left / right | in code | sensors on 3.3 V, D0 to the pin, A0 unused |
-| 48 | onboard RGB LED: green while Con is connected | in code | `RGB_BUILTIN` in the Arduino core (some DevKitC v1.1 boards wire it to 38) |
-| 8 / 9 | I2C SDA / SCL: MPU6050 (0x68) | in code | data sent to Con at 20 Hz; later also the OLED face and TCS34725 |
-| 1 | battery sense | planned | ADC1, through the 100k / 33k divider |
-| 2, 4, 5, 6, 7 | 5-channel line sensor bar (analog) | in code | left to right; bar on 3V3 so the outputs stay 3.3 V; ADC1; raw values sent to Con at 20 Hz |
-| 11 / 12 | HC-SR04 TRIG / ECHO, front right | in code | ECHO -> 1k -> 12, 12 -> 2k -> GND; VCC on 5V |
-| 39 / 10 | HC-SR04 TRIG / ECHO, front left | in code | ECHO -> 1k -> 10, 10 -> 2k -> GND; VCC on 5V. The two sensors take turns, one ping every 50 ms, so neither hears the other; both distances sent to Con at 10 Hz |
-| 21 | WS2812 data | planned | |
-| 47 | passive buzzer | planned | |
+| 26 / 25 | DRV8833 AIN2 / AIN1, left motor | in code | forward is pwm on 26 (`MOTOR_LEFT_IN1` = 26), as on the S3 (forward on AIN2) |
+| 13 / 27 | DRV8833 BIN2 / BIN1, right motor | in code | forward is pwm on 13 (`MOTOR_RIGHT_IN1` = 13). 14 skipped: it puts out pwm during boot |
+| 18 / 19 | LM393 encoders left / right | in code | sensors on 3.3 V, D0 to the pin, `INPUT_PULLUP` |
+| 2 | onboard blue LED: on while Con is connected | in code | strapping pin, fine as an output; replaces the S3's RGB LED |
+| 21 / 22 | I2C SDA / SCL: MPU6050 (0x68) | in code | the ESP32's default I2C pins; later also the OLED face and TCS34725 |
+| 36 (VP), 39 (VN), 34, 35, 32 | 5-channel line sensor bar (analog), left to right | in code | ADC1; bar on 3V3 so the outputs stay 3.3 V |
+| 33 | battery sense | planned | last free ADC1 pin, through the 100k / 33k divider (8.4 V -> 2.08 V) |
+| 16 / 17 | HC-SR04 TRIG / ECHO, front right | in code | ECHO -> 1k -> 17, 17 -> 2k -> GND; VCC on 5V |
+| 4 / 23 | HC-SR04 TRIG / ECHO, front left | in code | ECHO -> 1k -> 23, 23 -> 2k -> GND; VCC on 5V |
+| 5 | WS2812 data | planned | strapping pin; may flicker the LEDs during boot |
+| 14 | passive buzzer | planned | may click during boot (pwm on 14 at reset) |
+| 15 | Flying Fish IR sensor (D0) | planned | strapping pin: low at reset only mutes the boot log, so harmless for an input |
 
-DRV8833 STBY (nSLEEP) goes straight to 3.3 V and nFAULT is not connected, so the 13 / 14
-entries for them in `electronics/README.md` no longer apply (13 is now AIN1).
+Free after everything planned: 12 (only for something that stays low at reset; high at reset
+stops the ESP32 from booting) and 0 (BOOT button).
 
-Free after everything planned: 42, and 38 (if the RGB LED is on 48); 45 / 46 only with
-care. The Flying Fish IR sensor still needs one of these.
+Avoid: 6–11 (flash, the CMD / CLK / SD0–SD3 pins on 38-pin boards), 1 / 3 (USB serial).
+34–39 are input-only with no internal pull-ups. With ESP-NOW on, analog reads only work on
+ADC1: 32–39, which is why all six ADC1 pins go to the line bar and battery sense.
 
-Avoid: 0, 3, 45, 46 (strapping), 19 / 20 (native USB), 43 / 44 (UART0), 35–37 (octal PSRAM on
-N16R8), 26–32 (flash). With ESP-NOW on, analog reads only work on ADC1: GPIO 1–10.
+### Old board: ESP32-S3-DevKitC-1 N16R8 (`include/pins_esp32s3.h`, `pio run -e esp32s3`)
+
+Kept so the S3 still builds if a new one is bought: motors 16 / 13 (L), 17 / 18 (R); encoders
+40 / 41; I2C 8 / 9; line bar 2, 4, 5, 6, 7; HC-SR04 right 11 / 12, left 39 / 10; RGB LED 48.
 
 ## Open conflicts
 
-1. **GPIO 13**: AIN1 in code; `electronics/README.md` still lists nFAULT there. Drop nFAULT
-   or move it to a free pin.
-
-(The external test LED on GPIO 4, used only to check the ESP-NOW link, was removed from the code
-on 2026-10-22, so GPIO 4 is free for the line sensor.)
+None on the ESP32 map. DRV8833 STBY (nSLEEP) goes straight to 3.3 V and nFAULT is not
+connected, as on the S3.

@@ -1,6 +1,7 @@
 #include "drive.h"
 #include "motor.h"
 #include "packets.h"
+#include "pins.h"
 
 // 204/255 = 80 % duty, about 6.2 V on a 7.7 V pack (tt motors are 3-6 V)
 const int MAX_DRIVE_SPEED = 204;
@@ -42,9 +43,12 @@ void applyDriveCommand() {
     }
 }
 
-// onboard rgb led only
+// onboard led: rgb on the s3, plain led (LINK_LED_PIN) on the esp32
 void initLinkLed() {
-#ifdef RGB_BUILTIN
+#if defined(LINK_LED_PIN)
+    pinMode(LINK_LED_PIN, OUTPUT);
+    digitalWrite(LINK_LED_PIN, LOW);
+#elif defined(RGB_BUILTIN)
     neopixelWrite(RGB_BUILTIN, 0, 0, 0);
 #endif
 }
@@ -53,7 +57,9 @@ void updateLinkLed() {
     bool connected = lastCommandTime != 0 && millis() - lastCommandTime < LINK_TIMEOUT;
     if (connected == linkLedOn) return;
     linkLedOn = connected;
-#ifdef RGB_BUILTIN
+#if defined(LINK_LED_PIN)
+    digitalWrite(LINK_LED_PIN, connected ? HIGH : LOW);
+#elif defined(RGB_BUILTIN)
     neopixelWrite(RGB_BUILTIN, 0, connected ? 40 : 0, 0);
 #endif
     Serial.println(connected ? "Controller connected" : "Controller lost");
