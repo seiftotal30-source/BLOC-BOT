@@ -485,7 +485,7 @@ the requested speed but ramps the duty cycle by 5 steps (out of 255) every 10~ms
 (\texttt{motor.cpp}), so going from rest to the 80~\% cap takes about 0.4~s.
 
 \paragraph{Speed.} The wheels are standard 65~mm TT wheels (the diameter used in the
-CAD model and in the firmware; test T1 in Chapter~3 checks it in practice). One turn of
+CAD model and in the firmware). One turn of
 the wheel moves the robot by \(\pi \times 65 \approx 204\)~mm. At the 250~rpm no-load
 speed of Table~\ref{tab:ttmotor}, this is about 0.85~m/s, or 3.1~km/h. Under the weight
 of the robot the real speed is lower, so the robot should not go much faster than about
@@ -718,8 +718,8 @@ positive terminal of one to the negative terminal of the other, which makes a 2S
   \item capacity 2500~mAh, since cells in series share the same current;
   \item nominal energy about \(7.4~\text{V} \times 2.5~\text{Ah} \approx 18.5\)~Wh.
 \end{itemize}
-How long the robot runs on one charge is measured in Chapter~3 (test T2) rather than
-estimated here. The cells are removed from the robot and charged in a separate two-slot
+How long the robot runs on one charge is discussed in Chapter~3
+(Section~\ref{sec:tests}). The cells are removed from the robot and charged in a separate two-slot
 lithium-ion charger.
 
 \paragraph{Distribution.} The pack feeds two branches, as shown in

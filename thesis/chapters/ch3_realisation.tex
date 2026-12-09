@@ -67,10 +67,10 @@ Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con} show the two boards as wir
     \photo[5cm]{robot_side.jpg}\\[2pt]\small (b) side
   \end{minipage}\\[8pt]
   \begin{minipage}[t]{0.48\textwidth}\centering
-    \photo[5cm]{robot_top.jpg}\\[2pt]\small (c) top
+    \photo[5cm]{robot_rear.jpg}\\[2pt]\small (c) rear
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}\centering
-    \photo[5cm]{robot_wiring.jpg}\\[2pt]\small (d) wiring, close up
+    \photo[5cm]{robot_encoder.jpg}\\[2pt]\small (d) motor bracket and encoder, close up
   \end{minipage}
   \caption[The robot as built]{The robot as built.}
   \label{fig:photo-robot}
@@ -79,12 +79,13 @@ Figures~\ref{fig:photo-robot} and~\ref{fig:photo-con} show the two boards as wir
 \begin{figure}[htbp]
   \centering
   \begin{minipage}[t]{0.48\textwidth}\centering
-    \photo[5cm]{controller_closed.jpg}\\[2pt]\small (a) closed
+    \photo[5cm]{controller_hand.jpg}\\[2pt]\small (a) in the hand
   \end{minipage}\hfill
   \begin{minipage}[t]{0.48\textwidth}\centering
-    \photo[5cm]{controller_open.jpg}\\[2pt]\small (b) open, wiring inside
+    \photo[5cm]{controller_close.jpg}\\[2pt]\small (b) screen, board and buttons, close up
   \end{minipage}
-  \caption[The controller as built]{The controller as built.}
+  \caption[The controller as built]{The controller as built, still wired on a breadboard
+           (frames from the videos of Table~\ref{tab:videos}).}
   \label{fig:photo-con}
 \end{figure}
 
@@ -383,8 +384,8 @@ then smoothing the result, removed the steps (Section~\ref{sec:encoders}).
 Counting them on the robot gave 20, so every distance and speed was overestimated by
 \(20/16 = 1.25\). The constant was corrected. This explains part of the speeds of up to
 about 10~km/h seen on the controller during early tests, which were far above what the
-motors can reach (Section~\ref{sec:ttmotor}); the rest is examined in test T1
-(Section~\ref{sec:tests}).
+motors can reach (Section~\ref{sec:ttmotor}). The speed displayed after the correction has
+not yet been checked against a timed run.
 
 \paragraph{Full speed too early on the joystick.} The controller first reached the full
 drive command with the stick at about a third of its travel, so small movements of the
@@ -404,27 +405,15 @@ robot through most of its development. The two plates the robot uses now were pr
 the university's printers, and the print went wrong: their surfaces and edge tabs came
 out defective. They still hold the motors, the caster and the blocs, and the two plates
 can still be joined, so they are used as they are; the print time and mass of the first
-plate are taken as the reference for a correct print (Table~\ref{tab:print-cost}).
-\todo{one sentence on what went wrong with the print, as you will tell the jury}
+plate are taken as the reference for a correct print (Table~\ref{tab:print-cost}). The
+print failed because the electricity was cut during the long print, and because the team
+was still inexperienced with 3D printers.
 
 \section{Tests and results}
 \label{sec:tests}
 The tests below were chosen to give a number that can be checked, or something that
 can be shown at the defence. For each one, the raw data is kept in the folder
 \texttt{thesis/results/} of the repository.
-
-\subsection{T1: real speed against displayed speed}
-\paragraph{Purpose.} To check that the speed shown on the controller is the real speed of
-the robot, and to explain the high readings of the early tests.
-\paragraph{Procedure.} A 2~m straight course is marked on the floor with tape. The robot
-starts about 1~m before the first mark, so that it has reached a steady speed, and is
-driven straight at full command. The time between the two marks is taken from a phone
-video, three runs in a row, and the speed displayed on the controller is noted during
-each run. The measured speed is \(v = 2~\text{m} / t\).
-\paragraph{Expected.} A speed below about 3~km/h, the no-load figure of the motors
-(Section~\ref{sec:ttmotor}), and a displayed speed that agrees with it within the resolution of the
-encoders.
-\paragraph{Results.} \todo{three times, the three displayed speeds, table and comment}
 
 \subsection{Running time on one charge}
 The running time of the robot was deliberately not measured. Measuring it means running
@@ -440,17 +429,7 @@ hours. A demonstration or a competition run lasts a few minutes, so the running 
 not a limitation in practice. Measuring it properly, with a BMS fitted to cut off the
 pack safely, is left for future work.
 
-\subsection{T3: ultrasonic distance}
-\paragraph{Purpose.} To check the distances measured by the HC-SR04 and sent to the
-controller.
-\paragraph{Procedure.} A flat box is placed in front of the robot at 10, 20, 50 and 100~cm,
-measured with a tape from the front of the sensor, and the distance shown on the
-controller is noted for each.
-\paragraph{Results.} In use, the distances shown on the controller follow the obstacle,
-including beyond 60~cm. \todo{table at 10, 20, 50 and 100~cm: real, displayed,
-difference}
-
-\subsection{T4 and T5: printed parts and mass}
+\subsection{Printed parts and mass}
 \paragraph{Fits.} Two dimensions were corrected after the first prints: the hole for the
 jaw screw of the blocs, reduced from 6.2 to 6.0~mm in diameter, and the clearance of the
 glued joints, increased from 0.14 to 0.20~mm per side. The printed parts are shown in
@@ -459,17 +438,20 @@ Figure~\ref{fig:photo-parts}.
 \begin{figure}[htbp]
   \centering
   \photo[7cm]{printed_parts.jpg}
-  \caption[The printed parts]{The printed parts of the robot: waffle plate, blocs and motor
-           brackets.}
+  \caption[The printed parts]{Printed parts of the robot: a waffle plate (top left), the
+           VBloc holding the HC-SR04 (top right), an HBloc (bottom left) and the HBloc\_L
+           holding the line sensor (bottom right).}
   \label{fig:photo-parts}
 \end{figure}
 \paragraph{Print time and mass.} The print time and mass of each part are given in
 Table~\ref{tab:print-cost}. The robot described here is still a prototype. It now
 runs on two plates, joined by screws and threaded rods instead of the printed pillars
 (Section~\ref{sec:platform}), and a new set of blocs is being printed; the figures of the
-table are those of the sliced files, that is of a correct print. Its total
-mass has not been weighed; it is estimated at 0.8 to 1~kg. \todo{weigh the final robot on
-a kitchen scale}
+table are those of the sliced files, that is of a correct print. The robot has not been
+weighed. Its mass is estimated at about 0.9~kg: about 510~g of printed parts
+(Table~\ref{tab:print-cost}), and roughly 400~g for the two cells, the motors and wheels,
+the boards and sensors, the threaded rods, screws and wires, taken from the usual masses of
+these parts.
 
 \subsection{Demonstrations}
 Four behaviours are shown live rather than measured: driving the robot from the controller
@@ -592,7 +574,7 @@ Table~\ref{tab:requirements}, the result is the following.
   \item \textbf{Driving and feedback (FR1, FR2).} The robot is driven from the handheld
         controller over ESP-NOW, with no computer or phone in the loop, and the controller
         shows the wheel speeds, the distance measured at the front and the tilt of the
-        robot. Whether the displayed speed is the real one is the object of test T1.
+        robot. Whether the displayed speed is the real one has not been measured yet.
   \item \textbf{Safety stop (FR3).} When the controller is switched off while the robot
         moves, the robot stops by itself, as the failsafe of the firmware intends.
   \item \textbf{Modular mounting (FR4).} Sensors are held on the plate by printed blocs,
