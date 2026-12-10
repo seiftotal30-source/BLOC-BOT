@@ -37,6 +37,31 @@ Free: 4, 16, 17, 19, 21, 22, 23, 32, 33, 36 (VP), 39 (VN). Suggested: 36 for bat
 Avoid: 0, 2, 15 (strapping), 6–11 (flash), 1 / 3 (USB serial). With ESP-NOW on, analog
 reads only work on ADC1: 32–39.
 
+## Bloc: TEMPORARY stand-in board (ESP-32S / ESP-WROOM-32 DevKit, `include/pins_esp32.h`)
+
+The S3 got fried (2026-12), so a classic ESP32 runs the robot until a new S3 is in. The S3 map
+below is unchanged. `platformio.ini` builds the classic ESP32 by default (`default_envs = esp32`);
+**set it back to `esp32s3`** when the new S3 goes in. `pio run -e esp32s3` still builds the S3.
+
+Board labels: D25 = GPIO 25, VP = GPIO 36, VN = GPIO 39. On a 30-pin DevKit, from the antenna end:
+
+- ADC edge: EN, VP, VN, 34, 35, 32, 33, 25, 26, 27, 14, 12, 13, GND, VIN
+- Other edge: 23, 22, TX0, RX0, 21, 19, 18, 5, TX2 (17), RX2 (16), 4, 2, 15, GND, 3V3
+
+| GPIO | Use | Notes |
+|---|---|---|
+| 25 / 26 | DRV8833 AIN1 / AIN2, left motor | forward = pwm on 26 (AIN2), same as on the S3 |
+| 27 / 13 | DRV8833 BIN1 / BIN2, right motor | forward = pwm on 13 (BIN2) |
+| 18 / 19 | LM393 encoders left / right | 3.3 V, D0 to the pin |
+| 21 / 22 | I2C SDA / SCL: MPU6050 (0x68) | the ESP32's default I2C pins |
+| 23 / 17 | HC-SR04 TRIG / ECHO (**one sensor only**) | ECHO -> 1k -> 17, 17 -> 2k -> GND; VCC on 5V. Sent to Con as the R distance; L shows no reading |
+| 39, 34, 35, 32, 33 | 5-channel line sensor bar, left to right | ADC1, input-only, side by side on the board edge; bar on 3V3 |
+| 2 | onboard blue LED: on while Con is connected | replaces the S3's RGB LED |
+
+Free: 4, 5, 14, 16, 36 (VP, battery sense later through the 100k / 33k divider). Avoid: 0, 2, 12,
+15 (strapping), 6–11 (flash), 1 / 3 (USB serial). 5 and 14 glitch at boot, so they don't drive the
+motors. With ESP-NOW on, analog reads only work on ADC1: 32–39.
+
 ## Bloc: robot (ESP32-S3-DevKitC-1 N16R8, `src/` + `include/pins_esp32s3.h`)
 
 | GPIO | Use | Status | Notes |

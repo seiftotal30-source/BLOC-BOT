@@ -42,7 +42,7 @@ void initImu() {
     Wire.begin(I2C_SDA_PIN, I2C_SCL_PIN, 400000);
     Wire.beginTransmission(MPU_ADDR);
     if (Wire.endTransmission() != 0) {
-        Serial.println("MPU6050 not found (SDA 8, SCL 9)");
+        Serial.printf("MPU6050 not found (SDA %d, SCL %d)\n", I2C_SDA_PIN, I2C_SCL_PIN);
         return;
     }
     mpuWrite(REG_PWR_MGMT_1, 0x00);    // wake up
