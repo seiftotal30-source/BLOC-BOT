@@ -60,6 +60,9 @@ the USB end:
 | 39, 34, 35, 32, 33 | 5-channel line sensor bar, left to right | ADC1, input-only, side by side on the board edge; bar on 3V3 |
 | 2 | onboard blue LED: on while Con is connected | replaces the S3's RGB LED |
 
+Wire colours on this build: HC-SR04 ECHO is **green** (to P17 through the 1k, 2k to GND) and
+MPU6050 SDA is also **green** (to P21, no resistor). Don't swap them.
+
 Free: 4, 5, 14, 16, 36 (VP, battery sense later through the 100k / 33k divider). Avoid: 0, 2, 12,
 15 (strapping), 6–11 (flash), 1 / 3 (USB serial). 5 and 14 glitch at boot, so they don't drive the
 motors. With ESP-NOW on, analog reads only work on ADC1: 32–39.
