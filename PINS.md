@@ -43,10 +43,12 @@ The S3 got fried (2026-12), so a classic ESP32 runs the robot until a new S3 is 
 below is unchanged. `platformio.ini` builds the classic ESP32 by default (`default_envs = esp32`);
 **set it back to `esp32s3`** when the new S3 goes in. `pio run -e esp32s3` still builds the S3.
 
-Board labels: D25 = GPIO 25, VP = GPIO 36, VN = GPIO 39. On a 30-pin DevKit, from the antenna end:
+The board in use is a 38-pin ESP-32S, labels read off its underside (P13 = GPIO 13, SVP = GPIO 36,
+SVN = GPIO 39; the label read as "P24" is GPIO 34, there is no GPIO 24). Pins numbered 1-19 from
+the USB end:
 
-- ADC edge: EN, VP, VN, 34, 35, 32, 33, 25, 26, 27, 14, 12, 13, GND, VIN
-- Other edge: 23, 22, TX0, RX0, 21, 19, 18, 5, TX2 (17), RX2 (16), 4, 2, 15, GND, 3V3
+- Left: 5V, GND, SD3, SD2, P13, GND, P12, P14, P27, P26, P25, P33, P32, P35, P34, SVN, SVP, EN, 3V3
+- Right: CLK, SD0, SD1, P15, P2, P0, P4, P16, P17, P5, P18, P19, GND, P21, RX, TX, P22, P23, GND
 
 | GPIO | Use | Notes |
 |---|---|---|
