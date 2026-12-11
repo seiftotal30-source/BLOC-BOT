@@ -13,9 +13,11 @@
 #define MOTOR_LEFT_IN1   26  // AIN2
 #define MOTOR_LEFT_IN2   25  // AIN1
 
-// drv8833, right motor on bridge b (27 wired to BIN1, 13 to BIN2)
-#define MOTOR_RIGHT_IN1  13  // BIN2
-#define MOTOR_RIGHT_IN2  27  // BIN1
+// drv8833, right motor on bridge b (16 wired to BIN1, 13 to BIN2). on this build the right
+// motor turns forward with pwm on BIN1 (tested on the bench), unlike the s3 build.
+// BIN1 was on 27, which never drove the bridge (bad pin or wire), so it moved to 16
+#define MOTOR_RIGHT_IN1  16  // BIN1
+#define MOTOR_RIGHT_IN2  13  // BIN2
 
 // lm393 slot sensors, powered from 3.3 V
 #define ENCODER_LEFT_PIN   18
